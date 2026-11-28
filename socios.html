@@ -2548,7 +2548,7 @@ function hojaSalida(){var P=(PED||[]).filter(function(p){return p.e!=="listo"});
  if(!P.length){aviso("Nada que imprimir","No hay pedidos pendientes de salir.");return}
  var G={},F={};P.forEach(function(p){(F[p.fecha]=F[p.fecha]||[]).push(p);var g=G[p.fecha]=G[p.fecha]||{};p.it.forEach(function(x){g[x[1]]=(g[x[1]]||0)+x[0]})});
  var fs=Object.keys(F).sort(),lg=document.querySelector(".lg-logo");
- var h='<div class="cab"><span class="b k1"></span><span class="b k2"></span><div class="cab-fila"><div>'+(lg?'<img class="lg" alt="EGO" src="'+lg.src+'">':'')+'<small>Producción · hoja de salida</small><h2>'+fs.map(function(f){return capi(fecha(deISO(f)))}).join(" y ")+'</h2></div></div></div>';
+ var h='<div class="cab"><span class="b k1"></span><span class="b k2"></span><div class="cab-fila"><div>'+(lg?'<img class="lg" alt="EGO" src="'+lg.src+'">':'')+'<small>Producción · hoja de salida</small><h2>'+fs.map(function(f,i){return i?fechaMin(deISO(f)):capi(fecha(deISO(f)))}).join(" y ")+'</h2></div></div></div>';
  fs.forEach(function(f){var H=G[f],k=Object.keys(H).sort(function(a,b){return H[b]-H[a]||(a<b?-1:1)}),pz=0;k.forEach(function(n){pz+=H[n]});
   h+='<div class="tit">Para hornear · sale '+diaCorto(deISO(f))+' a las '+horaTxt(HORA_SAL)+' · '+pz+' piezas</div><div class="tj">'+k.map(function(n){return '<div class="rw"><span>'+n+'</span><b>'+H[n]+'</b></div>'}).join("")+'</div>';
   h+='<div class="tit">Por socio</div>'+F[f].map(function(p){return '<div class="tj"><div class="rw"><b>'+p.c+'</b><span>'+esc2(p.f)+'</span></div>'
