@@ -987,7 +987,7 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
       <div class="tit" style="margin-top:18px">Ver la app como otro nivel</div>
       <div class="tj"><p class="pista" style="margin:0 0 10px">Entra a la vista de cada nivel para comprobar qué ve y qué no. No cambia nada; regresas con un botón.</p><div class="per" style="margin:0"><button class="chip" data-vk="gerente">Como Gerente</button><button class="chip" data-vk="aux">Como Auxiliar</button><button class="chip" data-vk="prod">Como Producción</button></div></div>
       <div class="tit" style="margin-top:18px">Niveles de acceso</div>
-      <div class="tj"><div class="fila"><div><div class="n">Dueño</div><div class="m">Todo, incluidas Configuración, Mantenimiento y Actividad.</div></div></div><div class="fila"><div><div class="n">Gerente</div><div class="m">Ventas, socios, productos, pedidos, cierre y pagos. No ve Configuración ni Mantenimiento.</div></div></div><div class="fila"><div><div class="n">Auxiliar</div><div class="m">Ve ventas y pedidos y registra pagos. No edita socios, productos ni precios.</div></div></div><div class="fila"><div><div class="n">Producción</div><div class="m">Solo la pantalla de pedidos: aceptar, ajustar y marcar listo.</div></div></div></div>
+      <div class="tj"><div class="fila"><div><div class="n">Dueño</div><div class="m">Todo, incluido Ajustes: equipo, mantenimiento y actividad.</div></div></div><div class="fila"><div><div class="n">Gerente</div><div class="m">Ventas, socios, productos, pedidos, cierre y pagos. No cambia escalones, no reabre notas ni quita pagos, y no ve Ajustes.</div></div></div><div class="fila"><div><div class="n">Auxiliar</div><div class="m">Ve ventas y pedidos y registra pagos. No edita socios, productos ni precios, no aprueba ajustes ni cierra el mes.</div></div></div><div class="fila"><div><div class="n">Producción</div><div class="m">Solo la pantalla de pedidos: aceptar, ajustar y marcar listo.</div></div></div></div>
       <p class="pista" style="margin:12px 6px 0">Cada persona entra con su propio usuario y contraseña. Así queda registrado quién aceptó o cobró cada cosa.</p>
     </div>
 
@@ -1005,8 +1005,8 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
 
     <div class="apanel" id="a-bit">
       <div class="barra-acc"><div class="tit">Registro de actividad</div></div>
-      <p class="pista" style="margin:-4px 6px 12px">Todo cambio queda anotado con quién lo hizo y a qué hora. Nadie puede borrarlo.</p>
-      <div class="per" id="bt-f"></div>
+      <p class="pista" style="margin:-4px 6px 12px">Cada cambio queda anotado con quién lo hizo y a qué hora. Nadie lo puede borrar desde la app; se guarda 12 meses.</p>
+      <div class="lab">Qué pasó</div><div class="per" id="bt-f"></div><div class="lab">Quién lo hizo</div><div class="per" id="bt-p"></div>
       <div class="tj" id="bt-l"></div>
     </div>
 
@@ -1173,7 +1173,7 @@ function form(c){fmCfg=c;$("fm-t").textContent=c.t;$("fm-x").textContent=c.x||""
  $("fm-lock").style.display=c.lock?"":"none";$("fm-pass").value="";$("fm-ok").style.display=c.ok?"":"none";$("fm-ok").textContent=c.okT||"Guardar cambios";$("fm-no").textContent=c.ok?"Cancelar":"Cerrar";$("fm-del").style.display=c.del?"":"none";$("fm-del").textContent=c.delT||"Eliminar";$("fm-err").textContent="";$("fm").classList.add("on");if(c.live)c.live()}
 function pSocios(){$("so-t").textContent=SOCIOS.length+(SOCIOS.length===1?" socio":" socios");
  $("so-l").innerHTML=SOCIOS.map(function(o,i){var q=SOC[i],x=q?mezc(rg("mes")):null,v=q?Math.round(x.so*q[1]+x.sn*q[2]):0,k=q?Math.round(x.n*q[3]):0;
-  return '<div class="tj"><div class="ped-top"><div class="idn"><span class="av2">'+esc2(o.n.charAt(0))+'</span><div><div class="n" style="font-size:20px">'+esc2(o.n)+'</div><div class="meta">Usuario: '+esc2(o.u)+'</div></div></div><span class="estado '+(o.act?"ok":"")+'">'+(o.act?(q?q[4]:"Nuevo · 37.5%"):"Pausado")+'</span></div><div class="items">'+(q?"Compra de noviembre: "+m(v)+" · "+k+" pedidos":"Sin compras todavía")+'<br>WhatsApp '+esc2(o.w)+(o.mail?' · '+esc2(o.mail):' · <span style="color:#9B2C1D">falta correo</span>')+'</div><div class="acc"><button data-se="'+i+'">Editar</button><button data-sp="'+i+'">Ver pedidos</button></div></div>'}).join("")}
+  return '<div class="tj"><div class="ped-top"><div class="idn"><span class="av2">'+esc2(o.n.charAt(0))+'</span><div><div class="n" style="font-size:20px">'+esc2(o.n)+'</div><div class="meta">Usuario: '+esc2(o.u)+'</div></div></div><span class="estado '+(o.act?"ok":"")+'">'+(o.act?(q?q[4]:"Nuevo · 37.5%"):"Pausado")+'</span></div><div class="items">'+(q?"Compra de noviembre: "+m(v)+" · "+k+" pedidos":"Sin compras todavía")+'<br>WhatsApp '+esc2(o.w)+(o.mail?' · '+esc2(o.mail):' · <span style="color:#9B2C1D">falta correo</span>')+'</div><div class="acc">'+((window.puedeA?puedeA("socios"):1)?'<button data-se="'+i+'">Editar</button>':'')+'<button data-sp="'+i+'">Ver pedidos</button></div></div>'}).join("")}
 function fSocio(i){var o=i<0?{n:"",u:"",w:"",mail:"",act:true}:SOCIOS[i];fact=o.act;
  form({direct:true,t:i<0?"Agregar socio":"Editar socio",x:i<0?"Entra en el primer escalón: 37.5%.":o.n,lock:true,okT:i<0?"Agregar socio":"Guardar cambios",
   campos:[{id:"f-n",l:"Nombre del negocio",v:o.n,ph:"Como aparece en la nota"},{id:"f-u",l:"Usuario",v:o.u,ph:"Sin espacios",p:"Con este usuario entra a pedir. No se puede repetir."},{id:"f-p",l:i<0?"Contraseña":"Nueva contraseña",type:"password",ph:i<0?"Mínimo 6 caracteres":"Déjala vacía para no cambiarla"},{id:"f-w",l:"WhatsApp",v:o.w,ph:"52 + 10 dígitos",im:"numeric"},{id:"f-m",l:"Correo (opcional)",v:o.mail,ph:"Para enviarle su nota"}],
@@ -1209,7 +1209,7 @@ function pPagos(){var tt=0,M={};PAGOS.forEach(function(p){tt+=p.mo;M[p.met]=(M[p
 function cuenta(){var c={nuevo:0,hornear:0,listo:0,pz:0};PED.forEach(function(p){c[p.e]++;p.it.forEach(function(x){c.pz+=x[0]})});c.pend=c.nuevo+c.hornear;return c}
 function pzs(p){var n=0;p.it.forEach(function(x){n+=x[0]});return n}
 function tarj(p,i,acc){var at=(p.atr===undefined?tarde:p.atr)&&p.e!=="listo";
- if(!acc)return '<div class="tj'+(at?" atr":"")+'"><div class="ped-top"><div><div class="n">'+p.c+'</div><div class="meta">'+p.f+(p.sale?' · sale '+p.sale:'')+' · '+p.t+'</div></div><span class="estado '+(at?"atr":p.e==="listo"?"ok":p.e==="nuevo"?"nuevo":"")+'">'+(at?"Atrasado":EN[p.e])+'</span></div><div class="items">'+pzs(p)+' piezas · '+p.it.map(function(x){return x[0]+" "+x[1]}).join(" · ")+'</div>'+(p.aj?'<div class="ajn'+(p.aj.ok?" ok":"")+'"><i>Ajuste de producción · '+(p.aj.ok?"aprobado":"por aprobar")+'</i>'+esc2(p.aj.nota)+' · '+esc2(p.aj.por)+'</div>'+(p.aj.ok?'':'<div class="acc" style="margin-top:12px"><button data-pr="'+i+'">Rechazar</button><button class="p" data-pk="'+i+'">Aprobar ajuste</button></div>'):'')+'</div>';
+ if(!acc)return '<div class="tj'+(at?" atr":"")+'"><div class="ped-top"><div><div class="n">'+p.c+'</div><div class="meta">'+p.f+(p.sale?' · sale '+p.sale:'')+' · '+p.t+'</div></div><span class="estado '+(at?"atr":p.e==="listo"?"ok":p.e==="nuevo"?"nuevo":"")+'">'+(at?"Atrasado":EN[p.e])+'</span></div><div class="items">'+pzs(p)+' piezas · '+p.it.map(function(x){return x[0]+" "+x[1]}).join(" · ")+'</div>'+(p.aj?'<div class="ajn'+(p.aj.ok?" ok":"")+'"><i>Ajuste de producción · '+(p.aj.ok?"aprobado":"por aprobar")+'</i>'+esc2(p.aj.nota)+' · '+esc2(p.aj.por)+'</div>'+(p.aj.ok||!(window.puedeA?puedeA("ajuste"):1)?'':'<div class="acc" style="margin-top:12px"><button data-pr="'+i+'">Rechazar</button><button class="p" data-pk="'+i+'">Aprobar ajuste</button></div>'):'')+'</div>';
  return '<div class="tj pp'+(at?" atr":p.e==="nuevo"?" nv":"")+'"><div class="ped-top"><div class="cli">'+p.c+'</div><span class="estado '+(at?"atr":p.e==="listo"?"ok":p.e==="nuevo"?"nuevo":"")+'">'+(at?"Atrasado":EN[p.e])+'</span></div>'
   +'<div class="dato"><span><b>'+pzs(p)+'</b> piezas</span><span><b>'+p.it.length+'</b> '+(p.it.length===1?'producto':'productos')+'</span><span>'+(p.t==="Entrega"?"Se <b>entrega</b> al socio":"El socio <b>retira</b>")+'</span>'+(p.sale?'<span>Sale <b>'+p.sale+'</b></span>':'')+'<span>Pidió '+(p.sale?'':'ayer ')+p.h+'</span><span>'+p.f+'</span>'+(p.por?'<span>Aceptó <b>'+esc2(p.por)+'</b></span>':'')+(p.lis?'<span>Marcó listo <b>'+esc2(p.lis)+'</b></span>':'')+'</div>'
   +p.it.map(function(x){var f=fotoDe(x[1]);return '<div class="li"><b>'+x[0]+'</b>'+(f?'<img alt="" src="'+f+'">':'<i class="nf"></i>')+'<span>'+x[1]+(!p.sale&&/^(Focaccia|Pan de caja|Pan integral)/.test(x[1])?'<em>sale viernes 13</em>':'')+'</span></div>'}).join("")
@@ -1262,8 +1262,8 @@ function pAdmin(){pBit();permisos();pConfig();var c=cuenta();
  $("a-alertas").innerHTML='<div class="sh" style="margin:4px 4px 12px">Por orden de urgencia</div>'+(IT.length?IT.map(function(x,i){return '<div class="pri '+NV[x.n][0]+(i===0&&x.n<2?" pr1":"")+'"><span class="nm">'+(i+1)+'</span><div class="bd"><span class="nv">'+NV[x.n][1]+'</span><div class="t">'+esc2(x.t)+'</div><div class="d">'+esc2(x.d)+'</div></div><button data-t2="'+x.g+'">'+x.b+'</button></div>'}).join(""):'<div class="vac"><h4>Todo en orden</h4><p>No hay pedidos, ajustes ni cobros pendientes.</p></div>');
  $("a-hoy").innerHTML=window.PROD_REAL?adHoy(window.ADMIN_REAL&&!window.ADM?(window.ADM_ERR==="cargando"?"…":"—"):SOCIOS.filter(function(o){return o.act}).length):'<div class="sh" style="margin:26px 4px 12px">Mañana sale</div><div class="grid"><div class="stat"><div class="v1">'+PED.length+'</div><div class="l">Pedidos para las 7:30</div></div><div class="stat"><div class="v1">'+c.pz+'</div><div class="l">Piezas por hornear</div></div><div class="stat"><div class="v1">'+c.listo+' de '+PED.length+'</div><div class="l">Pedidos listos</div></div><div class="stat"><div class="v1">'+SOCIOS.filter(function(o){return o.act}).length+'</div><div class="l">Socios activos</div></div></div>';
  pPer();
- $("a-prod").innerHTML=CAT.map(function(x){return '<div class="fila"><div style="display:flex;align-items:center;min-width:0"><span class="mth" style="'+(x[3]?"background-image:url("+x[3]+")":"")+'"></span><div><div class="n">'+x[0]+'</div><div class="m">'+(x[2]==="s"?"Pan salado":"Pan dulce")+(x[3]?"":" · sin foto")+'</div></div></div><div style="display:flex;align-items:center;gap:10px"><span class="n" style="font-variant-numeric:tabular-nums">$'+x[1]+'</span><button class="mini" data-pe="'+CAT.indexOf(x)+'">Editar</button></div></div>'}).join("");$("pr-t").textContent=CAT.length+" productos · precio al público";pSocios();
- $("a-esc").innerHTML=ESC.map(function(e,i){return '<div class="fila"><div><div class="n">'+e[1]+'%</div><div class="m">Desde '+m(e[0])+(ESC[i+1]?" hasta "+m(ESC[i+1][0]-1):" en adelante")+' · '+(e[2]?"entrega gratis":"retira")+'</div></div><button class="mini" data-ee="'+i+'">Editar</button></div>'}).join("");
+ $("a-prod").innerHTML=CAT.map(function(x){return '<div class="fila"><div style="display:flex;align-items:center;min-width:0"><span class="mth" style="'+(x[3]?"background-image:url("+x[3]+")":"")+'"></span><div><div class="n">'+x[0]+'</div><div class="m">'+(x[2]==="s"?"Pan salado":"Pan dulce")+(x[3]?"":" · sin foto")+'</div></div></div><div style="display:flex;align-items:center;gap:10px"><span class="n" style="font-variant-numeric:tabular-nums">$'+x[1]+'</span>'+((window.puedeA?puedeA("productos"):1)?'<button class="mini" data-pe="'+CAT.indexOf(x)+'">Editar</button>':'')+'</div></div>'}).join("");$("pr-t").textContent=CAT.length+" productos · precio al público";pSocios();
+ $("a-esc").innerHTML=ESC.map(function(e,i){return '<div class="fila"><div><div class="n">'+e[1]+'%</div><div class="m">Desde '+m(e[0])+(ESC[i+1]?" hasta "+m(ESC[i+1][0]-1):" en adelante")+' · '+(e[2]?"entrega gratis":"retira")+'</div></div>'+((window.puedeA?puedeA("escalones"):1)?'<button class="mini" data-ee="'+i+'">Editar</button>':'')+'</div>'}).join("");
  $("a-peds").innerHTML=PED.map(function(p,i){return tarj(p,i,false)}).join("");
  pCierre()}
 function items(pub){var MX=[["Croissant natural",49,.2],["Concha de vainilla",39,.2],["Medialuna",34,.15],["Pan de caja (hogaza)",130,.12],["Rol de canela",52,.1],["Berlinesa",49,.08],["Chocolatín",59,.08]],tg=Math.max(0,pub-1400),su=0;
@@ -1716,7 +1716,7 @@ pCierre=function(){if(!COB_REAL)return pCierreBase();
  $("ci-tot").style.display="";CIE=M.l;if(ci>=CIE.length)ci=0;
  var tt=0,pg=0;CIE.forEach(function(o){tt+=o.t;pg+=o.pag?o.t:(o.pagado||0)});
  var hs=horaTxt(HORA_SAL),cuando=M.cerrable?"":" · se cierra el "+ddmm(M.desde)+" a las "+hs,
-  puede=["dueno","gerente"].indexOf(nivelYo())>=0&&M.cerrable&&M.pc;
+  puede=(window.puedeA?puedeA("cerrar"):["dueno","gerente"].indexOf(nivelYo())>=0)&&M.cerrable&&M.pc;
  $("ci-tot").innerHTML=!M.pc&&CIE.length?'<div class="v">'+m(tt)+'</div><div class="l">Cobrado '+m(pg)+' · por cobrar '+m(tt-pg)+'</div><div class="avc"><i style="width:'+(tt?pg/tt*100:0)+'%"></i></div>'
   :'<div class="v">'+m(tt)+'</div><div class="l">'+(M.en&&!M.cerrable?"Acumulado provisional del mes · el escalón todavía puede subir":"Provisional · "+(M.pc===1?"falta 1 socio por cerrar":"faltan "+M.pc+" socios por cerrar"))+cuando+'</div>';
  var todo=!M.pc&&CIE.length,nc=CIE.filter(function(o){return !o.pag}).length;
@@ -1727,7 +1727,7 @@ pCierre=function(){if(!COB_REAL)return pCierreBase();
    +'<div class="dt">Escalón '+o.d+'% · valor público '+m(o.pub)+' · '+(o.ent?"entrega gratis":"retira")+'</div>'
    +(o.nota?'<div class="dt">'+esc2(o.folio)+(o.pag?' · pagada'+(o.pagada&&window.fCun?' el '+fCun(o.pagada).split(" · ")[0]:''):' · paga a más tardar el '+ddmm(o.limite))+'</div>'+(window.cobExtra?cobExtra(o):''):'')
    +(o.aj?'<div class="dt">'+o.aj+(o.aj===1?" ajuste por aprobar":" ajustes por aprobar")+': apruébalos antes de cerrar</div>':'')
-   +'<div class="acc"><button data-vn="'+i+'">Ver nota</button>'+(o.nota&&!o.pag&&["dueno","gerente","aux"].indexOf(nivelYo())>=0?'<button class="p" data-ci="'+i+'">Registrar pago</button>':'')+(o.nota&&!o.pag&&!o.pagado&&nivelYo()==="dueno"?'<button data-rn="'+i+'">Reabrir nota</button>':'')+'</div></div>'}).join("")
+   +'<div class="acc"><button data-vn="'+i+'">Ver nota</button>'+(o.nota&&!o.pag&&(window.puedeA?puedeA("pago"):["dueno","gerente","aux"].indexOf(nivelYo())>=0)?'<button class="p" data-ci="'+i+'">Registrar pago</button>':'')+(o.nota&&!o.pag&&!o.pagado&&(window.puedeA?puedeA("reabrir"):nivelYo()==="dueno")?'<button data-rn="'+i+'">Reabrir nota</button>':'')+'</div></div>'}).join("")
   :'<div class="tj vacio">'+(CIE.length?"No hay notas en esta vista.":"Sin pedidos de socios en este mes.")+'</div>';
  if($("a-per").innerHTML)pPer();pPagos()};
 var verNotaBase=verNota;
@@ -1885,7 +1885,7 @@ function pagoCard(p){var q=!!p.quitado,no=p.soc_notas||{},s=(p.soc_socios&&p.soc
   +'<div class="mo">'+mm(p.monto)+'</div>'
   +'<div class="fl">'+fotoImg(p)+'<div>Registrado el '+fCun(p.registrado)+(p.registrado_nombre?'<br>por '+esc2(p.registrado_nombre):'')+(q?'<br>'+esc2(p.forma):'')+(p.referencia?'<br>Referencia '+esc2(p.referencia):'')+(p.recibio?'<br>Recibió '+esc2(p.recibio):'')+'</div></div>'
   +(q?'<div class="qx">Quitado el '+fCun(p.quitado)+(p.quitado_nombre?' por '+esc2(p.quitado_nombre):'')+(p.motivo?'. Motivo: '+esc2(p.motivo):'')+'</div>':'')
-  +'<div class="acc"><button data-pvr="'+esc2(p.id)+'">Ver comprobante</button>'+(!q&&nivelYo()==="dueno"?'<button data-qr="'+esc2(p.id)+'">Quitar pago</button>':'')+'</div></div>'}
+  +'<div class="acc"><button data-pvr="'+esc2(p.id)+'">Ver comprobante</button>'+(!q&&(window.puedeA?puedeA("quitar"):nivelYo()==="dueno")?'<button data-qr="'+esc2(p.id)+'">Quitar pago</button>':'')+'</div></div>'}
 function verComprobante(id){var z=buscaPago(id);if(!z)return;var p=z.p,fe=fCun(p.registrado).split(" · ")[0];
  form({t:"Comprobante",x:(z.n?z.n+" · ":"")+mm(p.monto)+" · "+p.forma+" · "+fe,sobre:$("nota").classList.contains("on"),
   html:'<img alt="Comprobante de pago" data-fpath="'+esc2(p.foto)+'" src="'+(FOTO_URL[p.foto]||PIXEL)+'" style="display:block;max-width:100%;max-height:60vh;min-height:120px;min-width:120px;margin:0 auto 14px;border-radius:18px;background:var(--campo)">'});
@@ -1989,8 +1989,8 @@ pSocios=function(){if(!ADMIN_REAL)return pSociosB7();var l=$("so-l"),t=$("so-t")
    var deuda=b?'<br><span class="fx">Bloqueado desde el '+ddmm(b.desde)+': '+esc2(b.folio)+' con '+mm(b.saldo)+' por pagar</span>':o.saldo>0?'<br>Por cobrar: '+mm(o.saldo):'';
    var dat=[o.contacto?esc2(o.contacto):"",o.w?"WhatsApp "+esc2(o.w):"",o.mail?esc2(o.mail):'<span class="fx">falta correo</span>'].filter(Boolean).join(" · ");
    return '<div class="tj"><div class="ped-top"><div class="idn"><span class="av2">'+esc2(o.n.charAt(0))+'</span><div><div class="n" style="font-size:20px">'+esc2(o.n)+'</div><div class="meta">'+cta+'</div></div></div>'+chip+'</div>'
-    +'<div class="items">'+compra+deuda+'<br>'+dat+'</div><div class="acc"><button data-se="'+i+'">Editar</button><button data-sp="'+i+'">Ver pedidos</button></div></div>'}).join("")
-  :'<div class="tj vacio">Todavía no hay socios. Agrega el primero con «Agregar socio».</div>'};
+    +'<div class="items">'+compra+deuda+'<br>'+dat+'</div><div class="acc">'+((window.puedeA?puedeA("socios"):1)?'<button data-se="'+i+'">Editar</button>':'')+'<button data-sp="'+i+'">Ver pedidos</button></div></div>'}).join("")
+  :'<div class="tj vacio">Todavía no hay socios.'+((window.puedeA?puedeA("socios"):1)?' Agrega el primero con «Agregar socio».':'')+'</div>'};
 var fSocioB7=fSocio;
 fSocio=function(i){if(!ADMIN_REAL)return fSocioB7(i);if(!ADM){aviso("Todavía no cargan los socios",'<div class="cam">Espera un momento o toca Reintentar.</div>');return}
  var o=i<0?null:SOCIOS[i];if(i>=0&&!o)return;fact=o?o.act:true;
@@ -2045,11 +2045,11 @@ function lugarDe(p,t){var L=PRODS.filter(function(x){return x.tipo===t}),k=p?L.i
 function pProdsReal(){var a=$("a-prod"),t=$("pr-t");
  if(ADM_ERR==="cargando"&&!ADM){t.textContent="Productos";a.innerHTML='<div class="vacio" role="status">Cargando el catálogo…</div>';return}
  if(ADM_ERR&&ADM_ERR!=="cargando"){t.textContent="Productos";a.innerHTML=errAdm("el catálogo");return}
- if(!PRODS.length){t.textContent="0 productos";a.innerHTML='<div class="vacio">Todavía no hay productos. Agrega el primero con «Agregar producto».</div>';return}
+ if(!PRODS.length){t.textContent="0 productos";a.innerHTML='<div class="vacio">Todavía no hay productos.'+((window.puedeA?puedeA("productos"):1)?' Agrega el primero con «Agregar producto».':'')+'</div>';return}
  var ap=PRODS.filter(function(p){return !p.activo}).length,h="",tp="";
  PRODS.forEach(function(p,i){if(p.tipo!==tp){tp=p.tipo;h+='<div class="prg">'+(tp==="salado"?"Pan salado":"Pan dulce")+' · '+PRODS.filter(function(x){return x.tipo===tp}).length+'</div>'}
   h+='<div class="fila'+(p.activo?'':' apag')+'"><div style="display:flex;align-items:center;min-width:0"><span class="mth" style="'+(p.foto?'background-image:url('+fotoUrl(p.foto)+')':'')+'"></span><div><div class="n">'+esc2(p.nombre)+'</div><div class="m">Lugar '+lugarDe(p,p.tipo)+(p.foto?'':' · sin foto')+(p.activo?'':' · apagado')+'</div></div></div>'
-   +'<div style="display:flex;align-items:center;gap:10px"><span class="n" style="font-variant-numeric:tabular-nums">$'+(+p.precio)+'</span><button class="mini" data-pe="'+i+'">Editar</button></div></div>'});
+   +'<div style="display:flex;align-items:center;gap:10px"><span class="n" style="font-variant-numeric:tabular-nums">$'+(+p.precio)+'</span>'+((window.puedeA?puedeA("productos"):1)?'<button class="mini" data-pe="'+i+'">Editar</button>':'')+'</div></div>'});
  a.innerHTML='<p class="sub" style="margin:0 0 4px">Precio al público; el socio paga según su escalón.</p>'+h;t.textContent=PRODS.length+" productos"+(ap?" · "+ap+(ap===1?" apagado":" apagados"):"")}
 var fProdB7=fProd;
 fProd=function(i){if(!ADMIN_REAL)return fProdB7(i);if(!ADM){aviso("Todavía no carga el catálogo",'<div class="cam">Espera un momento o toca Reintentar.</div>');return}
@@ -2189,6 +2189,169 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
  if(b.dataset.admr)cargarAdmin();
  else if(b.dataset.venr){VEN_K="";pPer()}
  else if(b.dataset.fc&&fmCfg&&fmCfg.lugar&&$("fm").classList.contains("on"))fmCfg.lugar()});
+</script>
+<style>
+/* Día 8: equipo y actividad */
+.usr .av.inv{background:transparent;border:1.5px dashed var(--oliva2);color:var(--oliva2)}
+.usr.pz .n,.usr.pz .av{opacity:.55}
+.sw.w{flex-wrap:wrap}
+.tli .x small.dt{color:#5d5846;margin-top:1px}
+.usr .m .fx{color:#9B2C1D}
+.btm{display:flex;justify-content:center;margin:2px 0 4px}
+</style>
+<script>
+/* ===== Día 8 (28/11/2026): botones por nivel, equipo y accesos, y actividad =====
+   Cada nivel ve solo los botones que puede usar; la base rechaza lo demás de todos modos. En "Ver la app como otro nivel"
+   los botones siguen al nivel que se está viendo.
+   Equipo y accesos (solo el dueño): lista desde soc_equipo(); alta con invitación (la cuenta se crea en el panel de
+   Supabase, como la de los socios); nombre, nivel, pausa y reactivación. El dueño no se baja ni se pausa a sí mismo.
+   Actividad (solo el dueño): la llena la base en soc_actividad; filtros por tipo y por persona; 100 por página. */
+ROLN.produccion="Producción";ROLN.socio="Socio";
+var PUEDE={socios:["dueno","gerente"],productos:["dueno","gerente"],escalones:["dueno"],ajuste:["dueno","gerente"],
+ cerrar:["dueno","gerente"],pago:["dueno","gerente","aux"],reabrir:["dueno"],quitar:["dueno"]};
+function nivelVista(){return vcOn?rol:(window.PERFIL&&PERFIL.nivel)||rol}
+function puedeA(a){return(PUEDE[a]||[]).indexOf(nivelVista())>=0}
+function botonesNivel(){var a=$("so-add"),b=$("pr-add");if(a)a.style.display=puedeA("socios")?"":"none";if(b)b.style.display=puedeA("productos")?"":"none"}
+var permisosB8=permisos;permisos=function(){permisosB8();botonesNivel()};
+/* Urgencias: el botón dice lo que ese nivel sí puede hacer */
+var urgAdmB8=urgAdm;urgAdm=function(IT){urgAdmB8(IT);IT.forEach(function(x){
+ if(x.b==="Aprobar"&&!puedeA("ajuste"))x.b="Ver pedidos";else if(x.b==="Cerrar"&&!puedeA("cerrar"))x.b="Ver cobranza";else if(x.b==="Completar"&&!puedeA("socios"))x.b="Ver socios"})};
+
+/* Equipo y accesos */
+var EQ=null,EQ_ERR="",EQ_T=0,eqVuelta=0,ORDN={dueno:0,gerente:1,aux:2,produccion:3};
+function equipoReal(){return !!(window.ADMIN_REAL&&window.PERFIL&&PERFIL.nivel==="dueno")}
+async function cargarEquipo(){if(!sb||!equipoReal())return;var v=++eqVuelta;EQ_ERR="cargando";pConfig();
+ try{var r=await sb.rpc("soc_equipo");if(v!==eqVuelta)return;if(r.error)throw r.error;EQ=r.data||{equipo:[],invitaciones:[]};EQ_ERR="";EQ_T=Date.now()}
+ catch(e){if(v!==eqVuelta)return;EQ_ERR=msgCarga(e)}
+ pConfig();if(aAct==="bit")pBit()}
+function eqLista(){return(EQ&&EQ.equipo||[]).slice().sort(function(a,b){return(b.activo-a.activo)||(ORDN[a.nivel]-ORDN[b.nivel])||a.nombre.localeCompare(b.nombre,"es")})}
+function pasosCuenta(n,cta,u,ya){return '<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b> '+(ya||"ya está en la lista.")+' Falta crear su cuenta en el panel de Supabase:<br>Authentication → Users → Add user → Create new user<br>Correo: <b style="font-weight:500">'+esc2(cta)+'</b><br>Contraseña: la que le vas a dar<br>Marca «Auto Confirm User»<br>En cuanto la crees, entra con el usuario <b style="font-weight:500">'+esc2(u)+'</b>.</div>'}
+var pConfigB8=pConfig;
+pConfig=function(){if(!window.ADMIN_REAL)return pConfigB8();
+ if(!equipoReal()){$("cf-yo").innerHTML="";$("cf-adm").innerHTML="";$("cf-pro").innerHTML="";return}
+ pMant();var nv=function(n){return ROLN[n]||n};
+ $("cf-yo").innerHTML='<div class="usr"><div class="av">'+esc2(String(PERFIL.nombre||"?").charAt(0))+'</div><div class="in"><div class="n">'+esc2(PERFIL.nombre)+'</div><div class="m">Usuario: '+esc2(PERFIL.usuario)+' · Dueño</div></div></div>';
+ if(EQ_ERR&&EQ_ERR!=="cargando"){$("cf-adm").innerHTML='<div class="vacio" role="alert">No se pudo cargar el equipo. '+esc2(EQ_ERR)+'<div class="btm" style="margin-top:14px"><button class="mini" data-eqr="1">Reintentar</button></div></div>';$("cf-pro").innerHTML="";return}
+ if(!EQ){$("cf-adm").innerHTML=$("cf-pro").innerHTML='<div class="vacio" role="status">Cargando el equipo…</div>';return}
+ var per=function(x){return '<div class="usr'+(x.activo?'':' pz')+'"><div class="av'+(x.nivel==="produccion"?" p":"")+'">'+esc2(x.nombre.charAt(0))+'</div><div class="in"><div class="n">'+esc2(x.nombre)+'</div><div class="m">Usuario: '+esc2(x.usuario)+(x.nivel!=="produccion"?" · "+nv(x.nivel):"")+(x.yo?" · tú":"")+(x.activo?"":" · pausado")+'</div></div><button class="mini" data-eqe="'+esc2(x.id)+'">Editar</button></div>'};
+ var inv=function(x){return '<div class="usr"><div class="av inv">'+esc2(x.nombre.charAt(0))+'</div><div class="in"><div class="n">'+esc2(x.nombre)+'</div><div class="m">Usuario: '+esc2(x.usuario)+(x.nivel!=="produccion"?" · "+nv(x.nivel):"")+' · <span class="fx">falta crear su cuenta</span></div></div><button class="mini" data-eqi="'+esc2(x.usuario)+'">Ver pasos</button></div>'};
+ var L=eqLista(),I=EQ.invitaciones||[],ad=L.filter(function(x){return x.nivel!=="produccion"}),ia=I.filter(function(x){return x.nivel!=="produccion"}),
+  pr=L.filter(function(x){return x.nivel==="produccion"}),ip=I.filter(function(x){return x.nivel==="produccion"});
+ $("cf-adm").innerHTML=ad.map(per).join("")+ia.map(inv).join("")+(ad.length+ia.length<2?'<p class="pista" style="margin:10px 0 0">Todavía no hay nadie más. Agrega a tu gerente o a tu auxiliar con «Agregar».</p>':'');
+ $("cf-pro").innerHTML=pr.length+ip.length?pr.map(per).join("")+ip.map(inv).join(""):'<div class="vacio">Todavía no hay nadie de producción. Agrégalo con «Agregar».</div>'};
+function chipsNivel(L,sel){return L.map(function(n){return '<button class="chip'+(sel===n?" on":"")+'" data-ro="'+n+'">'+ROLN[n]+'</button>'}).join("")}
+function usuarioUsado(u){return(EQ&&EQ.equipo||[]).concat(EQ&&EQ.invitaciones||[]).some(function(x){return x.usuario===u})
+ ||SOCIOS.some(function(z){return z.u===u||z.inv===u||(z.usuarios||[]).some(function(x){return x.usuario===u})})}
+function nombreUsado(n,id){n=n.toLowerCase();return(EQ&&EQ.equipo||[]).some(function(x){return x.id!==id&&x.nombre.toLowerCase()===n})||(EQ&&EQ.invitaciones||[]).some(function(x){return x.nombre.toLowerCase()===n})}
+var fStaffB8=fStaff;
+fStaff=function(g,i){if(!equipoReal())return fStaffB8(g,i);
+ if(!EQ){aviso("Todavía no carga el equipo",'<div class="cam">Espera un momento o toca Reintentar.</div>');return}
+ var adm=g==="admin";frol=adm?"gerente":"produccion";
+ form({t:adm?"Agregar a administración":"Agregar a producción",x:adm?"Entra a Administración. Lo que puede cambiar depende de su nivel.":"Solo verá la pantalla de producción: aceptar, ajustar y marcar listo.",
+  okT:"Agregar persona",noC:"No, regresar",
+  campos:[{id:"f-n",l:"Nombre",ph:"Nombre y apellido"},{id:"f-u",l:"Usuario",ph:"Sin espacios ni acentos",p:"Con este usuario entra. Es solo suyo y no se puede cambiar después."}],
+  post:(adm?'<div class="lab">Nivel de acceso</div><div class="sw w">'+chipsNivel(["dueno","gerente","aux"],frol)+'</div><div class="pista" style="margin-top:-6px">Gerente: todo menos escalones, reabrir notas, quitar pagos y Ajustes. Auxiliar: ve ventas y pedidos y registra pagos. Dueño: todo.</div>':'')
+   +'<div class="pista">La cuenta para entrar se crea después en el panel de Supabase; al agregarla, la app te dice cuál.</div>',
+  ok:function(){var n=$("f-n").value.trim().replace(/\s+/g," "),u=$("f-u").value.trim().toLowerCase(),nv=adm?frol:"produccion";
+   if(n.length<2)return "Escribe el nombre de la persona.";if(n.length>60)return "El nombre lleva máximo 60 letras.";
+   if(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(u))return "El usuario lleva de 3 a 30 letras o números, sin espacios ni acentos.";
+   if(usuarioUsado(u))return "Ese usuario ya existe. Elige otro.";
+   if(nombreUsado(n,null))return "Ya hay alguien del equipo con ese nombre. Agrega su apellido.";
+   fmCfg.cq="¿Seguro que deseas agregar a esta persona?";fmCfg.okC="Sí, agregar persona";
+   fmCfg.cx=function(){return '<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b><br>Nivel: '+ROLN[nv]+'<br>Usuario: '+esc2(u)+' · cuenta '+esc2(u)+'@socios.ego</div>'};
+   return function(){altaEquipo({n:n,u:u,nv:nv})}}})};
+function fEquipo(id){var o=(EQ&&EQ.equipo||[]).filter(function(x){return x.id===id})[0];if(!o)return;fact=o.activo;frol=o.nivel;
+ form({t:o.nivel==="produccion"?"Editar en producción":"Editar en administración",x:"Usuario: "+o.usuario+(o.yo?" · tú":""),okT:"Guardar cambios",noC:"No, regresar",
+  campos:[{id:"f-n",l:"Nombre",v:o.nombre,ph:"Nombre y apellido"}],
+  post:o.yo?'<div class="pista">Eres el dueño de la cuenta: tu nivel y tu estado no se cambian aquí. Otro dueño sí puede hacerlo.</div>'
+   :'<div class="lab">Nivel de acceso</div><div class="sw w">'+chipsNivel(["dueno","gerente","aux","produccion"],o.nivel)+'</div>'
+   +'<div class="lab">Estado</div><div class="sw"><button class="chip'+(o.activo?" on":"")+'" data-ac="1">Activo</button><button class="chip'+(o.activo?"":" on")+'" data-ac="0">Pausado</button></div><div class="pista" style="margin-top:-6px">Pausado ya no puede entrar. Úsalo cuando alguien deja el equipo; lo que hizo se queda en Actividad.</div>',
+  ok:function(){var n=$("f-n").value.trim().replace(/\s+/g," "),nv=o.yo?o.nivel:frol,ac=o.yo?o.activo:fact,C=[];
+   if(n.length<2)return "Escribe el nombre de la persona.";if(n.length>60)return "El nombre lleva máximo 60 letras.";
+   if(n!==o.nombre)C.push("Nombre: "+o.nombre+" → "+n);if(nv!==o.nivel)C.push("Nivel: "+ROLN[o.nivel]+" → "+ROLN[nv]);if(ac!==o.activo)C.push("Estado: "+(o.activo?"Activo → Pausado":"Pausado → Activo"));
+   if(!C.length)return "No cambiaste nada.";
+   if(n!==o.nombre&&nombreUsado(n,o.id))return "Ya hay alguien del equipo con ese nombre. Agrega su apellido.";
+   var pa=o.activo&&!ac,re=!o.activo&&ac,ni=nv!==o.nivel;
+   fmCfg.cq=pa?"¿Seguro que deseas pausar a esta persona?":re?"¿Seguro que deseas reactivar a esta persona?":ni?"¿Seguro que deseas cambiar su nivel?":"¿Seguro que deseas guardar los cambios?";
+   fmCfg.okC=pa?"Sí, pausar":re?"Sí, reactivar":ni?"Sí, cambiar nivel":"Sí, guardar cambios";
+   fmCfg.cx=function(){return '<div class="cam"><b style="font-weight:500">'+esc2(o.nombre)+'</b><br>'+C.map(esc2).join("<br>")
+    +(pa?'<br>Ya no podrá entrar. Lo que hizo se queda en Actividad.':re?'<br>Podrá volver a entrar con su usuario y contraseña.':'')
+    +(ni&&!pa?'<br>Lo que puede hacer cambia desde ahora; su pantalla se actualiza la próxima vez que entre.':'')+'</div>'};
+   return function(){guardarEquipo(o,{n:n,nv:nv,act:ac})}}})}
+async function altaEquipo(d){trabajando("Agregando a "+d.n);var r;
+ try{r=await sb.rpc("soc_alta_equipo",{p_nombre:d.n,p_usuario:d.u,p_nivel:d.nv})}catch(e){r={error:e}}
+ if(admFallo(r))return;var x=r.data||{};
+ aviso("Persona agregada",pasosCuenta(x.nombre||d.n,x.cuenta||d.u+"@socios.ego",x.usuario||d.u));cargarEquipo()}
+async function guardarEquipo(o,d){trabajando("Guardando los cambios");var r;
+ try{r=await sb.rpc("soc_guardar_equipo",{p_id:o.id,p_nombre:d.n,p_nivel:d.nv,p_activo:d.act})}catch(e){r={error:e}}
+ if(admFallo(r))return;$("conf").classList.remove("on");
+ if(o.yo&&window.PERFIL){PERFIL.nombre=d.n;permisos()}
+ cargarEquipo()}
+function fInvitacion(u){var x=(EQ&&EQ.invitaciones||[]).filter(function(z){return z.usuario===u})[0];if(!x)return;
+ form({t:"Cuenta por crear",x:x.nombre+" · "+(ROLN[x.nivel]||x.nivel),html:pasosCuenta(x.nombre,x.cuenta||x.usuario+"@socios.ego",x.usuario,"tiene invitación."),delT:"Quitar invitación",
+  del:function(){confirmar("¿Seguro que deseas quitar la invitación?",'<div class="cam"><b style="font-weight:500">'+esc2(x.nombre)+'</b> · usuario '+esc2(x.usuario)+'<br>Ya no se podrá crear su cuenta con este usuario, a menos que lo vuelvas a agregar.</div>',"Sí, quitar invitación","No, regresar",function(){quitarInvitacion(x)})}})}
+async function quitarInvitacion(x){$("fm").classList.remove("on");trabajando("Quitando la invitación");var r;
+ try{r=await sb.rpc("soc_quitar_invitacion",{p_usuario:x.usuario})}catch(e){r={error:e}}
+ if(admFallo(r))return;$("conf").classList.remove("on");cargarEquipo()}
+
+/* Actividad */
+var ACT=[],ACT_EST="",ACT_MSG="",ACT_K="",ACT_T=0,ACT_MAS=false,actVuelta=0,btp="",ACT_PAG=100;
+var BT_TIPOS=[["Todo",null],["Pedidos",["pedido"]],["Producción",["produccion"]],["Cierre",["cierre"]],["Pagos",["pago"]],["Socios",["socio"]],["Catálogo",["producto","escalon"]],["Equipo",["equipo"]]];
+var BT_COL={pedido:"#6E7343",produccion:"#7A5230",cierre:"#B8862B",pago:"#D9A93A",socio:"#6F8F1F",producto:"#2a78d6",escalon:"#2a78d6",equipo:"#8C8672"};
+function capi(t){t=String(t||"");return t.charAt(0).toUpperCase()+t.slice(1)}
+function fechaCorta(d){return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
+function diaAct(fe){var h=ahoraCun().f,p=fe.split("/");if(fe===fechaCorta(h))return "Hoy · "+fe;if(fe===fechaCorta(diaMas(h,-1)))return "Ayer · "+fe;
+ return DIAS[new Date(+p[2],+p[1]-1,+p[0]).getDay()]+" · "+fe}
+async function cargarActividad(mas){if(!sb||!equipoReal())return;var v=++actVuelta;
+ if(!mas){ACT=[];ACT_MAS=false;ACT_EST="cargando";ACT_K=btf+"|"+btp}else ACT_EST="mas";ACT_MSG="";pBit();
+ try{var q=sb.from("soc_actividad").select("id,cuando,usuario_id,nombre,nivel,tipo,accion,objeto,detalle").order("id",{ascending:false}).limit(ACT_PAG+1);
+  var tp=(BT_TIPOS.filter(function(x){return x[0]===btf})[0]||[])[1];if(tp)q=q.in("tipo",tp);
+  if(btp==="socios")q=q.eq("nivel","socio");else if(btp==="sistema")q=q.is("usuario_id",null);else if(btp)q=q.eq("usuario_id",btp);
+  if(mas&&ACT.length)q=q.lt("id",ACT[ACT.length-1].id);
+  var r=await q;if(v!==actVuelta)return;if(r.error)throw r.error;
+  var d=r.data||[];ACT_MAS=d.length>ACT_PAG;ACT=ACT.concat(d.slice(0,ACT_PAG));ACT_EST="";ACT_T=Date.now()}
+ catch(e){if(v!==actVuelta)return;ACT_EST=mas?"errmas":"error";ACT_MSG=msgCarga(e)}
+ pBit()}
+var pBitB8=pBit;
+pBit=function(){if(!window.ADMIN_REAL)return pBitB8();
+ if(!equipoReal()){$("bt-f").innerHTML="";$("bt-p").innerHTML="";$("bt-l").innerHTML="";return}
+ if(aAct!=="bit")return;
+ if(!BT_TIPOS.some(function(x){return x[0]===btf}))btf="Todo";
+ $("bt-f").innerHTML=BT_TIPOS.map(function(x){return '<button class="chip'+(btf===x[0]?" on":"")+'" data-bf="'+x[0]+'">'+x[0]+'</button>'}).join("");
+ var pc=[["","Todos"]].concat(eqLista().map(function(x){return[x.id,corto(x.nombre)]})).concat([["socios","Socios"],["sistema","Sistema"]]);
+ $("bt-p").innerHTML=pc.map(function(x){return '<button class="chip'+(btp===x[0]?" on":"")+'" data-bp="'+esc2(x[0])+'">'+esc2(x[1])+'</button>'}).join("");
+ if(ACT_K!==btf+"|"+btp&&ACT_EST!=="cargando"){cargarActividad(false);return}
+ var L=$("bt-l");
+ if(ACT_EST==="cargando"){L.innerHTML='<div class="vacio" role="status">Cargando la actividad…</div>';return}
+ if(ACT_EST==="error"){L.innerHTML='<div class="vacio" role="alert">No se pudo cargar la actividad. '+esc2(ACT_MSG)+'<div class="btm" style="margin-top:14px"><button class="mini" data-btr="1">Reintentar</button></div></div>';return}
+ if(!ACT.length){L.innerHTML='<div class="vacio">'+(btf==="Todo"&&!btp?"Todavía no hay actividad. Aquí aparece cada pedido, producción, cierre, pago y cambio, con quién lo hizo.":"No hay actividad con este filtro.")+'</div>';return}
+ var dia="";
+ L.innerHTML='<div class="tl2">'+ACT.map(function(l){var f=fCun(l.cuando).split(" · "),o="";if(f[0]!==dia){dia=f[0];o='<div class="tld">'+diaAct(f[0])+'</div>'}
+   return o+'<div class="tli"><i style="background:'+(BT_COL[l.tipo]||"#8C8672")+'"></i><div class="x">'+esc2(capi(l.accion)+(l.objeto?" "+l.objeto:""))
+    +'<small><b>'+esc2(l.nombre)+'</b>'+(l.nivel?" · "+esc2(ROLN[l.nivel]||l.nivel):"")+" · "+(f[1]||"")+'</small>'+(l.detalle?'<small class="dt">'+esc2(l.detalle)+'</small>':'')+'</div></div>'}).join("")+'</div>'
+  +(ACT_EST==="mas"?'<div class="vacio" role="status">Cargando más…</div>'
+   :ACT_EST==="errmas"?'<div class="vacio" role="alert">No se pudo cargar más. '+esc2(ACT_MSG)+'<div class="btm" style="margin-top:14px"><button class="mini" data-btm="1">Reintentar</button></div></div>'
+   :ACT_MAS?'<div class="btm"><button class="mini" data-btm="1">Ver más</button></div>':'')};
+/* Lo que antes se anotaba de ejemplo ahora lo anota la base */
+var bitB8=bit;bit=function(t,x,g){if(window.PERFIL){ACT_T=0;return}return bitB8(t,x,g)};
+
+/* Al abrir cada pestaña de Ajustes se carga lo suyo; al salir se limpia todo */
+var atabB8=atab;atab=function(t){atabB8(t);if(!equipoReal())return;
+ if(t==="config"&&(!EQ||Date.now()-EQ_T>60000)&&EQ_ERR!=="cargando")cargarEquipo();
+ if(t==="bit"){if(!EQ&&EQ_ERR!=="cargando")cargarEquipo();if(ACT_EST!=="cargando")ACT_K="";pBit()}};
+function eqLimpiar(){EQ=null;EQ_ERR="";EQ_T=0;eqVuelta++;ACT=[];ACT_EST="";ACT_MSG="";ACT_K="";ACT_T=0;ACT_MAS=false;actVuelta++;btp="";btf="Todo"}
+var admLimpiarB8=admLimpiar;admLimpiar=function(){admLimpiarB8();eqLimpiar()};
+var admEmpezarB8=admEmpezar;admEmpezar=function(){admEmpezarB8();eqLimpiar()};
+document.addEventListener("visibilitychange",function(){if(document.hidden||!equipoReal())return;
+ if(aAct==="bit"&&Date.now()-ACT_T>60000&&ACT_EST!=="cargando"){ACT_K="";pBit()}
+ else if(aAct==="config"&&Date.now()-EQ_T>60000&&EQ_ERR!=="cargando")cargarEquipo()});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.eqe)fEquipo(b.dataset.eqe);
+ else if(b.dataset.eqi)fInvitacion(b.dataset.eqi);
+ else if(b.dataset.eqr)cargarEquipo();
+ else if(b.dataset.bp!==undefined){btp=b.dataset.bp;pBit()}
+ else if(b.dataset.btr){ACT_K="";pBit()}
+ else if(b.dataset.btm)cargarActividad(true)});
 </script>
 </body>
 </html>
