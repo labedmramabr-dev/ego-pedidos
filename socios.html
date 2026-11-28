@@ -2420,7 +2420,7 @@ function horarioReal(lbl){if(!mantReal())return false;var hm=horaDe(lbl);if(!hm)
 async function guardarHorario(hm){trabajando("Guardando la hora límite");
  try{var r=await sb.rpc("soc_guardar_horario",{p_hora:hm});if(r.error)throw r.error;var hl=String(r.data&&r.data.hora_limite||hm).slice(0,5);
   HORA_LIM=hl;mtHor=horaTxt(hl);if(MANT)MANT.hora_limite=hl;pMant();
-  aviso("Hora límite guardada","Desde ahora se puede pedir hasta "+artHora(hl)+horaTxt(hl)+". El pedido que llegue después espera a que abran a las "+horaTxt(HORA_SAL)+".")}
+  aviso("Hora límite guardada","Desde ahora se puede pedir hasta "+artHora(hl)+horaTxt(hl)+" El pedido que llegue después espera a que abran a las "+horaTxt(HORA_SAL))}
  catch(e){aviso("No se guardó la hora",esc2(msgCarga(e)))}}
 
 /* --- Respaldo en Excel --- */
