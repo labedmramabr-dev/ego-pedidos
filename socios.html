@@ -2024,7 +2024,7 @@ async function guardarSocio(o,d){trabajando(o?"Guardando los cambios":"Agregando
   :await sb.rpc("soc_alta_socio",{p_nombre:d.n,p_usuario:d.u,p_contacto:d.c||null,p_whatsapp:d.w||null,p_correo:d.m||null})}catch(e){r={error:e}}
  if(admFallo(r))return;
  if(o)$("conf").classList.remove("on");
- else{var x=r.data||{};aviso("Socio agregado",'<div class="cam"><b style="font-weight:500">'+esc2(x.nombre||d.n)+'</b> ya está en la lista. Falta crear su cuenta en el panel de Supabase:<br>Authentication → Users → Add user → Create new user<br>Correo: <b style="font-weight:500">'+esc2(x.cuenta||d.u+"@socios.ego")+'</b><br>Contraseña: la que le vas a dar<br>Marca «Auto Confirm User»<br>En cuanto la crees, entra con el usuario <b style="font-weight:500">'+esc2(x.usuario||d.u)+'</b>.</div>')}
+ else{var x=r.data||{};socioAgregado(x,d)}
  cargarAdmin()}
 /* Pedidos del socio en el mes, a precio de socio con su escalón provisional. */
 var vPedSocioB7=vPedSocio;
@@ -2282,7 +2282,7 @@ function fEquipo(id){var o=(EQ&&EQ.equipo||[]).filter(function(x){return x.id===
 async function altaEquipo(d){trabajando("Agregando a "+d.n);var r;
  try{r=await sb.rpc("soc_alta_equipo",{p_nombre:d.n,p_usuario:d.u,p_nivel:d.nv})}catch(e){r={error:e}}
  if(admFallo(r))return;var x=r.data||{};
- aviso("Persona agregada",pasosCuenta(x.nombre||d.n,x.cuenta||d.u+"@socios.ego",x.usuario||d.u));cargarEquipo()}
+ personaAgregada(x,d);cargarEquipo()}
 async function guardarEquipo(o,d){trabajando("Guardando los cambios");var r;
  try{r=await sb.rpc("soc_guardar_equipo",{p_id:o.id,p_nombre:d.n,p_nivel:d.nv,p_activo:d.act})}catch(e){r={error:e}}
  if(admFallo(r))return;$("conf").classList.remove("on");
@@ -2590,6 +2590,65 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(b.id==="p-hoja"){hojaSalida();return}
  if(b.id==="mt-re"){MANT_EST="";MANT_T=0;cargarMant();return}
  if(b.classList.contains("llave")){cambiarPass();return}});
+</script>
+<style>
+#fm-del.neutro{color:var(--oliva)}
+</style>
+<script>
+/* ===== 29/11/2026: el dueño crea la cuenta o pone una contraseña nueva desde la app =====
+   Solo el dueño. Socios → Editar: «Crear su cuenta» si solo tiene invitación; «Poner contraseña nueva» si ya tiene cuenta.
+   Equipo y accesos → Editar: «Poner contraseña nueva» (no a sí mismo ni a otro dueño); «Ver pasos» de una invitación:
+   la contraseña y «Crear cuenta». Al agregar un socio o a alguien del equipo, ofrece crear su cuenta ahí mismo.
+   La base (soc_poner_contrasena) revisa el permiso y el largo, guarda la contraseña cifrada, crea y liga la cuenta si
+   no existía y lo anota en Actividad, nunca la contraseña. */
+var formB10=form;form=function(c){var r=formB10.apply(this,arguments),d=$("fm-del");if(d){d.classList.toggle("borrar",!c.delNeutro);d.classList.toggle("neutro",!!c.delNeutro)}return r};
+function esDueno(){return window.nivelVista?nivelVista()==="dueno":!!(window.PERFIL&&PERFIL.nivel==="dueno")}
+function campoPass(id){var x=$(id);if(!x)return;x.setAttribute("autocapitalize","none");x.setAttribute("autocorrect","off");x.setAttribute("spellcheck","false")}
+function revisaPass(n){if(n.length<8)return "La contraseña lleva al menos 8 letras o números.";
+ if(n!==n.trim())return "La contraseña no puede empezar ni terminar con un espacio.";
+ if(new TextEncoder().encode(n).length>72)return "La contraseña es demasiado larga: usa hasta 72 letras o números.";return ""}
+function fPass(nombre,usuario,crear,listo,extra){
+ var cfg={t:crear?"Crear su cuenta":"Contraseña nueva",x:nombre+" · usuario "+usuario,okT:crear?"Crear cuenta":"Poner contraseña",noC:"No, regresar",
+  campos:[{id:"cp-n",l:crear?"Contraseña que le vas a dar":"Contraseña nueva",ph:"Al menos 8 letras o números",p:"Se ve mientras la escribes para que la anotes. Dásela en persona; podrá cambiarla con la llave junto a Salir."}],
+  live:function(){campoPass("cp-n")},
+  ok:function(){var n=$("cp-n").value,e=revisaPass(n);if(e)return e;
+   fmCfg.cq=crear?"¿Seguro que deseas crear su cuenta?":"¿Seguro que deseas poner una contraseña nueva?";fmCfg.okC=crear?"Sí, crear cuenta":"Sí, poner contraseña";
+   fmCfg.cx=function(){return '<div class="cam"><b style="font-weight:500">'+esc2(nombre)+'</b><br>Usuario: '+esc2(usuario)+'<br>Contraseña: <b style="font-weight:500">'+esc2(n)+'</b><br>'
+    +(crear?'Desde ahora entra con este usuario y esta contraseña.':'La anterior deja de servir desde ahora.')+'</div>'};
+   return function(){guardarPassDe(nombre,usuario,n,crear,listo)}}};
+ if(extra)for(var k in extra)cfg[k]=extra[k];
+ form(cfg)}
+async function guardarPassDe(nombre,usuario,n,crear,listo){trabajando(crear?"Creando la cuenta":"Guardando la contraseña");var r;
+ try{r=await sb.rpc("soc_poner_contrasena",{p_usuario:usuario,p_contrasena:n})}catch(e){r={error:e}}
+ if(admFallo(r))return;
+ aviso(crear?"Cuenta creada":"Contraseña nueva guardada",'<div class="cam"><b style="font-weight:500">'+esc2(nombre)+'</b> ya entra con el usuario <b style="font-weight:500">'+esc2(usuario)
+  +'</b> y la contraseña que escribiste. Dásela en persona y pídele que la cambie con la llave junto a Salir.</div>');
+ if(listo)listo()}
+function botonPass(nombre,usuario,crear,listo){if(!fmCfg)return;var t=crear?"Crear su cuenta":"Poner contraseña nueva",d=$("fm-del");
+ fmCfg.delT=t;fmCfg.delNeutro=true;fmCfg.del=function(){fPass(nombre,usuario,crear,listo)};
+ d.textContent=t;d.style.display="";d.classList.remove("borrar");d.classList.add("neutro")}
+/* Equipo: «Poner contraseña nueva» al editar a alguien que no eres tú ni otro dueño */
+var fEquipoB10=fEquipo;fEquipo=function(id){var r=fEquipoB10.apply(this,arguments);if(!esDueno()||!$("fm").classList.contains("on"))return r;
+ var o=(EQ&&EQ.equipo||[]).filter(function(x){return x.id===id})[0];
+ if(o&&!o.yo&&o.nivel!=="dueno")botonPass(o.nombre,o.usuario,false,cargarEquipo);return r};
+/* Equipo: una invitación sin cuenta se crea ahí mismo con su contraseña; «Quitar invitación» sigue abajo */
+var fInvitacionB10=fInvitacion;fInvitacion=function(u){var r=fInvitacionB10.apply(this,arguments);if(!esDueno()||!fmCfg||!$("fm").classList.contains("on"))return r;
+ var x=(EQ&&EQ.invitaciones||[]).filter(function(z){return z.usuario===u})[0];if(!x)return r;
+ fPass(x.nombre,x.usuario,true,cargarEquipo,{t:"Cuenta por crear",x:x.nombre+" · "+(ROLN[x.nivel]||x.nivel)+" · usuario "+x.usuario,del:fmCfg.del,delT:fmCfg.delT||"Quitar invitación",
+  post:'<div class="pista">También se puede crear en el panel de Supabase, como antes, con el correo '+esc2(x.cuenta||x.usuario+"@socios.ego")+'.</div>'});
+ return r};
+/* Socios: «Crear su cuenta» si solo tiene invitación; «Poner contraseña nueva» si tiene una cuenta */
+var fSocioB10=fSocio;fSocio=function(i){var r=fSocioB10.apply(this,arguments);if(!window.ADMIN_REAL||!esDueno()||i<0||!$("fm").classList.contains("on"))return r;
+ var o=SOCIOS[i];if(!o)return r;var us=o.usuarios||[];
+ if(us.length===1)botonPass(o.n,us[0].usuario,false,cargarAdmin);else if(!us.length&&o.inv)botonPass(o.n,o.inv,true,cargarAdmin);return r};
+/* Al agregar: el dueño crea la cuenta ahí mismo; los demás niveles saben que la crea el dueño */
+function socioAgregado(x,d){var n=x.nombre||d.n,u=x.usuario||d.u;
+ if(esDueno()){confirmar("Socio agregado",'<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b> ya está en la lista. Para que pueda entrar, crea su cuenta con la contraseña que le vas a dar. Usuario: <b style="font-weight:500">'+esc2(u)+'</b>.</div>',
+   "Crear su cuenta","Después",function(){fPass(n,u,true,cargarAdmin)});return}
+ aviso("Socio agregado",'<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b> ya está en la lista. Para que pueda entrar falta su cuenta: la crea el dueño en Socios → Editar → «Crear su cuenta». Usuario: <b style="font-weight:500">'+esc2(u)+'</b>.</div>')}
+function personaAgregada(x,d){var n=x.nombre||d.n,u=x.usuario||d.u;
+ confirmar("Persona agregada",'<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b> ya está en la lista. Para que pueda entrar, crea su cuenta con la contraseña que le vas a dar. Usuario: <b style="font-weight:500">'+esc2(u)+'</b>.</div>',
+  "Crear su cuenta","Después",function(){fPass(n,u,true,cargarEquipo)})}
 </script>
 </body>
 </html>
