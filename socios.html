@@ -828,7 +828,7 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
     <button class="sec" id="ac-no">Cancelar</button>
   </div>
 </div>
-<div id="nota" role="dialog" aria-modal="true" aria-label="Nota mensual">
+<div id="nota" role="dialog" aria-modal="true" aria-label="Nota semanal">
   <div class="nota-bar"><button class="mini" id="nota-x">‹ Volver</button><span>Así la recibe el socio</span><button class="mini" id="nota-pr" style="margin-left:auto;display:none" title="Imprimir o guardar como PDF">Imprimir</button></div>
   <div class="nota-w" id="nota-c"></div>
 </div>
@@ -904,7 +904,7 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
       <textarea class="nota" id="ped-nota" placeholder="Opcional. Por ejemplo: croissants bien dorados."></textarea>
       <div class="tit" style="margin-top:16px">Resumen</div>
       <div class="tj res"><div class="l"><span>Piezas</span><span id="r-pz">0</span></div><div class="l"><span>Valor a precio público</span><span id="r-pub">$0</span></div><div class="l"><span>Tu descuento (39.5%)</span><span id="r-des">($0)</span></div><div class="l g"><span>Total de este pedido</span><span id="r-tot">$0</span></div><div class="gana"><span>Tu utilidad bruta al venderlo</span><b id="r-gan">$0</b></div>
-        <small>Es un total provisional. Lo que pagas se calcula al cierre del mes con el escalón que alcances; si subes de escalón, baja.</small></div>
+        <small>Es un total provisional. Lo que pagas se calcula al cierre de la semana con el escalón que alcances; si subes de escalón, baja.</small></div>
       <button class="gr" id="enviar">Enviar pedido</button>
       <button class="gr cl" data-v="cat">Seguir pidiendo</button>
     </div>
@@ -961,7 +961,7 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
     <div class="apanel" id="a-productos">
       <div class="barra-acc"><div class="tit" id="pr-t"></div><button class="mini p" id="pr-add">Agregar producto</button></div>
       <div class="tj" id="a-prod"></div>
-      <div class="tit">Escalones</div>
+      <div class="tit">Escalones por semana</div>
       <div class="tj" id="a-esc"></div>
     </div>
 
@@ -987,7 +987,7 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
       <div class="tit" style="margin-top:18px">Ver la app como otro nivel</div>
       <div class="tj"><p class="pista" style="margin:0 0 10px">Entra a la vista de cada nivel para comprobar qué ve y qué no. No cambia nada; regresas con un botón.</p><div class="per" style="margin:0"><button class="chip" data-vk="gerente">Como Gerente</button><button class="chip" data-vk="aux">Como Auxiliar</button><button class="chip" data-vk="prod">Como Producción</button></div></div>
       <div class="tit" style="margin-top:18px">Niveles de acceso</div>
-      <div class="tj"><div class="fila"><div><div class="n">Dueño</div><div class="m">Todo, incluido Ajustes: equipo, mantenimiento y actividad.</div></div></div><div class="fila"><div><div class="n">Gerente</div><div class="m">Ventas, socios, productos, pedidos, cierre y pagos. No cambia escalones, no reabre notas ni quita pagos, y no ve Ajustes.</div></div></div><div class="fila"><div><div class="n">Auxiliar</div><div class="m">Ve ventas y pedidos y registra pagos. No edita socios, productos ni precios, no aprueba ajustes ni cierra el mes.</div></div></div><div class="fila"><div><div class="n">Producción</div><div class="m">Solo la pantalla de pedidos: aceptar, ajustar y marcar listo.</div></div></div></div>
+      <div class="tj"><div class="fila"><div><div class="n">Dueño</div><div class="m">Todo, incluido Ajustes: equipo, mantenimiento y actividad.</div></div></div><div class="fila"><div><div class="n">Gerente</div><div class="m">Ventas, socios, productos, pedidos, cierre y pagos. No cambia escalones, no reabre notas ni quita pagos, y no ve Ajustes.</div></div></div><div class="fila"><div><div class="n">Auxiliar</div><div class="m">Ve ventas y pedidos y registra pagos. No edita socios, productos ni precios, no aprueba ajustes ni cierra la semana.</div></div></div><div class="fila"><div><div class="n">Producción</div><div class="m">Solo la pantalla de pedidos: aceptar, ajustar y marcar listo.</div></div></div></div>
       <p class="pista" style="margin:12px 6px 0">Cada persona entra con su propio usuario y contraseña. Así queda registrado quién aceptó o cobró cada cosa.</p>
     </div>
 
@@ -995,7 +995,8 @@ body:has(#screen-produccion.on.real) .proto,body:has(#screen-cliente.on.real) .p
       <div class="gasto" id="mt-est"></div>
       <div class="dos">
         <div class="tj"><div class="mh">Espacio usado</div><div id="mt-uso"></div><p class="pista" style="margin:10px 0 0">Lo que más pesa son las fotos de comprobantes; por eso se comprimen solas al subirlas. Al acercarse al límite, la app se pone lenta o deja de guardar.</p></div>
-        <div class="tj"><div class="mh">Horario para pedir</div><p class="pista" style="margin:0 0 10px">Hasta esta hora se reciben pedidos para la siguiente salida de las 7:30; después, y hasta las 7:30, la app no recibe pedidos.</p><div class="per" id="mt-hor"></div><div class="rango on" style="margin-bottom:8px"><label>Otra hora<input type="time" id="mt-time" step="900"></label></div><p class="pista" id="mt-hx" style="margin:0"></p></div>
+        <div><div class="tj"><div class="mh">Horario para pedir</div><p class="pista" style="margin:0 0 10px">Hasta esta hora se reciben pedidos para la siguiente salida de las 7:30; después, y hasta las 7:30, la app no recibe pedidos.</p><div class="per" id="mt-hor"></div><div class="rango on" style="margin-bottom:8px"><label>Otra hora<input type="time" id="mt-time" step="900"></label></div><p class="pista" id="mt-hx" style="margin:0"></p></div>
+        <div class="tj"><div class="mh">Días para pagar</div><p class="pista" style="margin:0 0 10px">Los días que tiene el socio para pagar su nota desde que se cierra. Si no la paga a tiempo, su cuenta se bloquea al día siguiente.</p><div class="per" id="mt-dias"></div><div class="rango on" style="margin-bottom:8px;align-items:flex-end"><label>Otro número de días<input type="number" id="mt-dn" min="1" max="90" step="1" inputmode="numeric" placeholder="De 1 a 90"></label><button class="mini p" id="mt-dg" style="min-height:48px">Cambiar días</button></div><p class="pista" id="mt-dx" style="margin:0"></p></div></div>
       </div>
       <div class="dos">
         <div class="tj"><div class="mh">1 · Respaldo</div><p class="pista" style="margin:0 0 10px">Descarga pedidos, notas, pagos y actividad en un archivo de Excel. Hazlo antes de limpiar.</p><div class="per" id="mt-rng"></div><button class="gr" id="mt-bk" style="margin-top:4px">Descargar respaldo</button><div class="aviso" id="mt-bx"></div></div>
@@ -1053,9 +1054,9 @@ function fotoDe(n){var c=CAT.filter(function(x){return x[0]===n||x[0].indexOf(n)
 var MES_PAG=0,MES_PUB=0,ULT=[];
 function pHeroe(){if(!ESC.length){$("heroe").innerHTML="";return}var k=Math.min(K_MES,ESC.length-1);var e=ESC[k],sg=ESC[k+1];
  var st=ESC.map(function(x,i){return '<div class="stp'+(i<k?" ya":i===k?" tu":"")+(x[2]?" en":"")+'" style="height:'+(38+i*16)+'px;animation-delay:'+(i*70)+'ms">'+x[1]+'%</div>'}).join("");
- $("heroe").innerHTML='<div class="hz"><div><div class="tt">Tu escalón este mes</div><div class="big">'+e[1]+'%<small>de descuento</small></div><div class="sig">'+(sg?'Te faltan <b>'+m(FALTA_SIG)+'</b> para subir a <b>'+sg[1]+'%</b>'+(sg[2]&&!e[2]?' y recibir tu pan en la puerta.':'.'):'Estás en el escalón más alto.')+'</div></div>'
-  +'<div><div class="stair" role="img" aria-label="Escalera de descuentos: vas en el escalón '+(k+1)+' de '+ESC.length+'">'+st+'</div><div class="stleg">'+ESC.map(function(x){return '<span>'+(x[0]<1000?"inicio":"$"+Math.round(x[0]/1000)+"k")+'</span>'}).join("")+'</div></div>'
-  +'<div class="gano"><div><b>'+m(MES_PAG)+'</b><span>Llevas comprado en '+MES[new Date().getMonth()]+'</span></div><div><b>'+m(MES_PUB-MES_PAG)+'</b><span>Tu utilidad bruta si lo vendes a precio público</span></div></div></div>'}
+ $("heroe").innerHTML='<div class="hz"><div><div class="tt">Tu escalón esta semana</div><div class="big">'+e[1]+'%<small>de descuento</small></div><div class="sig">'+(sg?'Te faltan <b>'+m(FALTA_SIG)+'</b> para subir a <b>'+sg[1]+'%</b>'+(sg[2]&&!e[2]?' y recibir tu pan en la puerta.':'.'):'Estás en el escalón más alto.')+'</div></div>'
+  +'<div><div class="stair" role="img" aria-label="Escalera de descuentos: vas en el escalón '+(k+1)+' de '+ESC.length+'">'+st+'</div><div class="stleg">'+ESC.map(function(x){return '<span>'+(x[0]<1000?"inicio":m(x[0]))+'</span>'}).join("")+'</div></div>'
+  +'<div class="gano"><div><b>'+m(MES_PAG)+'</b><span>Llevas comprado esta semana</span></div><div><b>'+m(MES_PUB-MES_PAG)+'</b><span>Tu utilidad bruta si lo vendes a precio público</span></div></div></div>'}
 function pRep(){var r=tot();if(filtro==="pedidos"||r.pz||!ULT.length){$("rep").innerHTML="";return}var pz=0;ULT.forEach(function(u){pz+=u[1]});
  $("rep").innerHTML='<div class="repe"><div class="ths">'+ULT.slice(0,3).map(function(u){return CAT[u[0]]&&CAT[u[0]][3]?'<img alt="" src="'+CAT[u[0]][3]+'">':''}).join("")+'</div><div class="tx">'+(ULT_AYER?"Tu pedido de ayer":"Tu último pedido")+'<small>'+pz+' piezas · '+ULT.length+' panes</small></div><button id="repetir">Repetir</button></div>'}
 function fila(c,i){var q=Q[i]||0,p=pre(c[1]);return '<div class="tj pr pf">'+(c[3]?'<img class="th" alt="" src="'+c[3]+'">':'<span class="th"></span>')+'<div class="tx"><div class="n">'+esc2(c[0])+'</div><div class="p"><b>$'+p+'</b> c/u · '+m(q*p)+'</div></div><div class="st">'+(q?'<button data-i="'+i+'" data-a="-1" aria-label="Quitar uno de '+esc2(c[0])+'">−</button><span>'+q+'</span>':'')+'<button class="mas" data-i="'+i+'" data-a="1" aria-label="Agregar uno de '+esc2(c[0])+'">+</button></div></div>'}
@@ -1291,7 +1292,7 @@ function pCierre(){var M=CIES[cm];CIE=M.l;if(ci>=CIE.length)ci=0;var tt=0,pg=0;C
    +'<div class="acc"><button data-vn="'+i+'">Ver nota</button>'+(M.c?'':o.pag?'<button data-qp="'+i+'">Quitar pago</button>':'<button class="p" data-ci="'+i+'">Registrar pago</button>')+'</div></div>'}).join(""):'<div class="tj vacio">No hay notas en esta vista.</div>';
  if($("a-per").innerHTML)pPer();pPagos()}
 function abrirPago(){var x=CIE[ci];pmet="";pfoto="";$("pg-x").textContent=x.n+" · "+m(x.t);$("pg-ref").value="";$("pg-rec").value="";$("pg-err").textContent="";$("pg-foto").value="";$("pg-cx").textContent="";document.querySelector(".foto").classList.remove("con");document.querySelectorAll("#pg-met .chip").forEach(function(c){c.classList.remove("on")});$("pago").classList.add("on")}
-var GR=[["resumen","Resumen",["resumen"]],["pedidos","Pedidos",["pedidos"]],["socios","Socios",["socios"]],["catalogo","Catálogo",["productos"]],["cobranza","Cobranza",["cierre","pagos"]],["ajustes","Ajustes",["config","mant","bit"]]],SUBN={cierre:"Notas del mes",pagos:"Pagos recibidos",config:"Equipo y accesos",mant:"Mantenimiento",bit:"Actividad"},aAct="resumen";
+var GR=[["resumen","Resumen",["resumen"]],["pedidos","Pedidos",["pedidos"]],["socios","Socios",["socios"]],["catalogo","Catálogo",["productos"]],["cobranza","Cobranza",["cierre","pagos"]],["ajustes","Ajustes",["config","mant","bit"]]],SUBN={cierre:"Notas de la semana",pagos:"Pagos recibidos",config:"Equipo y accesos",mant:"Mantenimiento",bit:"Actividad"},aAct="resumen";
 function pTabs(){var g=GR.filter(function(x){return x[2].indexOf(aAct)>=0})[0]||GR[0];
  $("atabs").innerHTML=GR.filter(function(x){return x[0]!=="ajustes"||rol==="dueno"}).map(function(x){return '<button class="chip'+(x===g?" on":"")+'" data-t="'+x[2][0]+'">'+x[1]+'</button>'}).join("");
  $("asub").innerHTML=g[2].length>1?g[2].map(function(t){return '<button class="chip'+(t===aAct?" on":"")+'" data-t="'+t+'">'+SUBN[t]+'</button>'}).join(""):""}
@@ -1429,7 +1430,7 @@ if(sb)sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"&&PERFIL){PERFI
 <script>
 /* ===== Día 2 (27/11/2026): catálogo y escalera desde Supabase =====
    Productos activos de soc_productos (por orden), fotos del bucket público soc-fotos
-   y escalones de soc_escalones. La compra del mes vale $0 hasta que existan pedidos (Día 3).
+   y escalones de soc_escalones. La compra de la semana vale $0 hasta que existan pedidos (Día 3).
    El catálogo tiene tres estados además del normal: cargando, vacío y error. */
 var FOTOS_URL=SB_URL+"/storage/v1/object/public/soc-fotos/",catEstado="",catVuelta=0;
 function fotoUrl(p){return p?FOTOS_URL+String(p).split("/").map(encodeURIComponent).join("/"):""}
@@ -1466,7 +1467,7 @@ if(window.PERFIL)cargarCatalogo();
    Enviar, cambiar y cancelar con las funciones de la base: soc_crear_pedido, soc_cambiar_pedido y soc_cancelar_pedido.
    Horario con hora de Cancún: se pide de la hora de salida (7:30) a la hora límite (1:00); de 1:00 a 7:30 está cerrado.
    El pan dulce sale el día base a las 7:30 y el salado un día después. Se puede cambiar o cancelar mientras el pedido
-   esté Recibido y antes de la hora límite de su día base. El escalón del mes se mide por la fecha de salida de cada línea. */
+   esté Recibido y antes de la hora límite de su día base. El escalón de la semana (lunes a domingo) se mide por la fecha de salida de cada línea. */
 var HORA_LIM="01:00",HORA_SAL="07:30",PEDS=[],MESL=[],K_MES=0,FALTA_SIG=0,ULT_AYER=false,EDITANDO=null,pedVuelta=0;
 var HIST_EJEMPLO=HIST.slice(),HOY_EJEMPLO=new Date(HOY),CF0=null;
 function ahoraCun(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Cancun",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{f:new Date(+p.year,+p.month-1,+p.day),hm:p.hour+":"+p.minute}}
@@ -1478,9 +1479,9 @@ function fechaMin(d){var t=fecha(d);return t.charAt(0).toLowerCase()+t.slice(1)}
 function salidaBase(){var a=ahoraCun();if(HORA_LIM<HORA_SAL){if(a.hm>=HORA_LIM&&a.hm<HORA_SAL)return{cerrado:true,base:null};return{cerrado:false,base:a.hm<HORA_LIM?a.f:diaMas(a.f,1)}}if(a.hm<HORA_SAL||a.hm>=HORA_LIM)return{cerrado:true,base:null};return{cerrado:false,base:diaMas(a.f,1)}}
 function corteDe(fb){return(HORA_LIM<HORA_SAL?fb:iso(diaMas(deISO(fb),-1)))+" "+HORA_LIM}
 function puedeCambiar(p){var a=ahoraCun();return p.estado==="nuevo"&&(iso(a.f)+" "+a.hm)<corteDe(p.fecha_base)}
-/* Escalón del mes: el más alto cuyo umbral alcanza lo que el socio pagaría con ese descuento (se mide sobre lo pagado). */
-function calcMes(){var hoy=ahoraCun().f,y=hoy.getFullYear(),mo=hoy.getMonth();
- var ls=MESL.filter(function(l){var d=deISO(l.salida);return d.getFullYear()===y&&d.getMonth()===mo});
+/* Escalón de la semana: el más alto cuyo umbral alcanza lo que el socio pagaría con ese descuento (se mide sobre lo pagado). */
+function calcMes(){var hoy=ahoraCun().f,lu=iso(diaMas(hoy,-((hoy.getDay()+6)%7))),du=iso(diaMas(hoy,6-((hoy.getDay()+6)%7)));
+ var ls=MESL.filter(function(l){var d=String(l.salida).slice(0,10);return d>=lu&&d<=du});
  var pag=function(k){var t=0,d=ESC[k][1]/100;ls.forEach(function(l){t+=l.cantidad*Math.round(Number(l.precio_publico)*(1000-Math.round(d*1000))/1000)});return t};
  MES_PUB=0;ls.forEach(function(l){MES_PUB+=l.cantidad*Number(l.precio_publico)});
  K_MES=0;for(var k=0;k<ESC.length;k++)if(pag(k)>=ESC[k][0])K_MES=k;
@@ -1661,9 +1662,9 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&PROD_REAL)cargarProduccion()});
 </script>
 <script>
-/* ===== Día 5 (27/11/2026): cierre mensual y nota por socio =====
-   Cobranza lee soc_cobranza(): por mes, cada socio con su cálculo provisional o su nota cerrada. Dueño y gerente
-   cierran el mes con soc_cerrar_mes (desde el último día a las 7:30 y sin ajustes pendientes); el dueño reabre una
+/* ===== Día 5 (27/11/2026): cierre y nota por socio (por semana desde el 29/11/2026) =====
+   Cobranza lee soc_cobranza(): por semana, cada socio con su cálculo provisional o su nota cerrada. Dueño y gerente
+   cierran la semana con soc_cerrar_mes (desde el domingo a las 7:30 y sin ajustes pendientes); el dueño reabre una
    nota sin pagos con soc_reabrir_nota. La cuenta para pagar y la facturación salen de soc_config, no de este archivo.
    El socio ve sus notas cerradas arriba de "Mis pedidos". */
 var CIES_EJEMPLO=JSON.parse(JSON.stringify(CIES)),COB_REAL=false,COB_ERR="",cobVuelta=0,NOTAS_SOC=[],NOTAS_ERR=false,CFG_PAGO={};
@@ -1671,7 +1672,13 @@ function mesNom(f){var d=deISO(String(f).slice(0,10));return MES[d.getMonth()]+"
 function mesTit(f){var x=mesNom(f);return x.charAt(0).toUpperCase()+x.slice(1)}
 function mesSolo(f){return mesNom(f).split(" ")[0]}
 function ddmm(s){var p=String(s||"").slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""}
-function limiteDe(f){var d=deISO(String(f).slice(0,10)),l=new Date(d.getFullYear(),d.getMonth()+1,30);return ddmm(iso(l))}
+/* Semana de lunes a domingo; el límite de pago cuenta desde el día en que se cierra la nota. */
+function semDe(f){var d=deISO(String(f).slice(0,10)),a=diaMas(d,-((d.getDay()+6)%7));return[a,diaMas(a,6)]}
+function semCorta(f){var s=semDe(f),c=function(d){return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)};return "del "+c(s[0])+" al "+c(s[1])}
+function semFechas(f){var s=semDe(f);return ddmm(iso(s[0]))+" al "+ddmm(iso(s[1]))}
+function semNom(f){return "semana del "+semFechas(f)}
+function semTit(f){return "Semana del "+semFechas(f)}
+function limiteDe(){return ddmm(iso(diaMas(ahoraCun().f,+window.BLOQ_DIAS||15)))}
 function cfgDe(rows){var c={};(rows||[]).forEach(function(r){c[r.clave]=r.valor});return c}
 function nivelYo(){return window.PERFIL&&PERFIL.nivel||""}
 function lineasNota(L){return(L||[]).map(function(l){return{nombre:l.nombre,pz:+l.piezas,ps:+l.precio_socio,im:+l.importe}})}
@@ -1685,10 +1692,10 @@ async function cargarCobranza(){var nv=nivelYo();
  NOTAS_SOC=[];var v=++cobVuelta;if(!COB_REAL){COB_REAL=true;COB_ERR="cargando";CIES={};CIE=[];pCierre()}
  try{var r=await Promise.all([sb.rpc("soc_cobranza"),sb.from("soc_config").select("clave,valor"),sb.from("soc_pagos").select("id,nota_id,socio_id,monto,forma,referencia,recibio,foto,registrado,registrado_nombre,quitado,quitado_nombre,motivo,soc_notas(folio,mes),soc_socios(nombre)").order("registrado",{ascending:false}).limit(300)]);
   if(v!==cobVuelta)return;if(r[0].error)throw r[0].error;
-  CFG_PAGO=cfgDe(r[1].data);var X=r[0].data||{},C={};window.COB_HOY=String(X.hoy||"").slice(0,10);window.BLOQ=X.bloqueados||[];window.PAGOS_R=r[2].error?null:(r[2].data||[]);
+  CFG_PAGO=cfgDe(r[1].data);var X=r[0].data||{},C={};window.COB_HOY=String(X.hoy||"").slice(0,10);window.BLOQ=X.bloqueados||[];window.BLOQ_DIAS=+X.bloqueo_dias||15;window.PAGOS_R=r[2].error?null:(r[2].data||[]);
   (X.meses||[]).forEach(function(M){var o={f:String(M.mes).slice(0,10),en:!!M.en_curso,cerrable:!!M.cerrable,desde:M.cierre_desde,real:true};
-   o.t=mesTit(o.f)+(o.en?" · en curso":"");o.c=o.en?1:0;o.l=(M.socios||[]).map(function(x){return socioCob(x,o)});
-   o.pc=o.l.filter(function(x){return !x.nota}).length;C[o.f.slice(0,7)]=o});
+   o.t="D"+semCorta(o.f).slice(1)+(o.en?" · en curso":"");o.c=o.en?1:0;o.l=(M.socios||[]).map(function(x){return socioCob(x,o)});
+   o.pc=o.l.filter(function(x){return !x.nota}).length;C[o.f]=o});
   var ks=Object.keys(C);CIES=C;COB_ERR="";
   if(!C[cm]){var an=ks.filter(function(k){return !C[k].en&&C[k].l.length});cm=an.length?an[an.length-1]:(ks[ks.length-1]||"");ci=0}
  }catch(e){if(v!==cobVuelta)return;COB_ERR="error"}
@@ -1703,9 +1710,9 @@ async function cargarNotasSocio(){var v=++cobVuelta;
  catch(e){if(v!==cobVuelta)return;NOTAS_SOC=[];NOTAS_ERR=true}
  if(filtro==="pedidos")pintar();if(window.trasNotasSocio)trasNotasSocio()}
 function debReal(){var r=[];Object.keys(CIES).forEach(function(k){(CIES[k].l||[]).forEach(function(o){if(o.nota&&!o.pag)r.push(o)})});return r}
-function debMes(deb){var ms=deb.map(function(o){return o.f}).filter(function(x,i,a){return a.indexOf(x)===i});return ms.length===1?" de "+mesSolo(ms[0]):""}
+function debMes(deb){var ms=deb.map(function(o){return o.f}).filter(function(x,i,a){return a.indexOf(x)===i});return ms.length===1?" de la semana "+semCorta(ms[0]):""}
 function cierreUrg(IT){Object.keys(CIES).forEach(function(k){var M=CIES[k];if(!M.cerrable||!M.pc)return;
- IT.push({n:1,t:"Falta cerrar "+mesSolo(M.f),d:(M.pc===1?"1 socio con pedidos todavía no tiene nota: ":M.pc+" socios con pedidos todavía no tienen nota: ")+M.l.filter(function(o){return !o.nota}).map(function(o){return o.n}).join(", ")+".",b:"Cerrar",g:"cierre"})})}
+ IT.push({n:1,t:"Falta cerrar la semana "+semCorta(M.f),d:(M.pc===1?"1 socio con pedidos todavía no tiene nota: ":M.pc+" socios con pedidos todavía no tienen nota: ")+M.l.filter(function(o){return !o.nota}).map(function(o){return o.n}).join(", ")+".",b:"Cerrar",g:"cierre"})})}
 var pCierreBase=pCierre;
 pCierre=function(){if(!COB_REAL)return pCierreBase();
  var ks=Object.keys(CIES),M=CIES[cm];
@@ -1719,17 +1726,17 @@ pCierre=function(){if(!COB_REAL)return pCierreBase();
  var hs=horaTxt(HORA_SAL),cuando=M.cerrable?"":" · se cierra el "+ddmm(M.desde)+" a las "+hs,
   puede=(window.puedeA?puedeA("cerrar"):["dueno","gerente"].indexOf(nivelYo())>=0)&&M.cerrable&&M.pc;
  $("ci-tot").innerHTML=!M.pc&&CIE.length?'<div class="v">'+m(tt)+'</div><div class="l">Cobrado '+m(pg)+' · por cobrar '+m(tt-pg)+'</div><div class="avc"><i style="width:'+(tt?pg/tt*100:0)+'%"></i></div>'
-  :'<div class="v">'+m(tt)+'</div><div class="l">'+(M.en&&!M.cerrable?"Acumulado provisional del mes · el escalón todavía puede subir":"Provisional · "+(M.pc===1?"falta 1 socio por cerrar":"faltan "+M.pc+" socios por cerrar"))+cuando+'</div>';
+  :'<div class="v">'+m(tt)+'</div><div class="l">'+(M.en&&!M.cerrable?"Acumulado provisional de la semana · el escalón todavía puede subir":"Provisional · "+(M.pc===1?"falta 1 socio por cerrar":"faltan "+M.pc+" socios por cerrar"))+cuando+'</div>';
  var todo=!M.pc&&CIE.length,nc=CIE.filter(function(o){return !o.pag}).length;
  $("c-fil").innerHTML=todo?[["todos","Todos ("+CIE.length+")"],["cobrar","Por cobrar ("+nc+")"],["pagados","Pagados ("+(CIE.length-nc)+")"]].map(function(f){return '<button class="chip'+(cfil===f[0]?" on":"")+'" data-cf="'+f[0]+'">'+f[1]+'</button>'}).join("")
-  :puede?'<div class="acc" style="width:100%"><button class="p" data-cmes="'+M.f+'">Cerrar '+mesSolo(M.f)+'</button></div>':"";
+  :puede?'<div class="acc" style="width:100%"><button class="p" data-cmes="'+M.f+'">Cerrar la semana</button></div>':"";
  var vis=CIE.map(function(o,i){return[o,i]}).filter(function(z){return !todo||cfil==="todos"||(cfil==="cobrar")===!z[0].pag});
  $("c-lista").innerHTML=vis.length?vis.map(function(z){var o=z[0],i=z[1];return '<div class="tj cn"><div class="ped-top"><div class="n" style="font-size:20px">'+esc2(o.n)+'</div><span class="estado '+(o.pag?"ok":o.est==="Vencida"?"atr":o.nota?"nuevo":"")+'">'+o.est+'</span></div><div class="tot">'+m(o.t)+'</div>'
    +'<div class="dt">Escalón '+o.d+'% · valor público '+m(o.pub)+' · '+(o.ent?"entrega gratis":"retira")+'</div>'
    +(o.nota?'<div class="dt">'+esc2(o.folio)+(o.pag?' · pagada'+(o.pagada&&window.fCun?' el '+fCun(o.pagada).split(" · ")[0]:''):' · paga a más tardar el '+ddmm(o.limite))+'</div>'+(window.cobExtra?cobExtra(o):''):'')
    +(o.aj?'<div class="dt">'+o.aj+(o.aj===1?" ajuste por aprobar":" ajustes por aprobar")+': apruébalos antes de cerrar</div>':'')
    +'<div class="acc"><button data-vn="'+i+'">Ver nota</button>'+(o.nota&&!o.pag&&(window.puedeA?puedeA("pago"):["dueno","gerente","aux"].indexOf(nivelYo())>=0)?'<button class="p" data-ci="'+i+'">Registrar pago</button>':'')+(o.nota&&!o.pag&&!o.pagado&&(window.puedeA?puedeA("reabrir"):nivelYo()==="dueno")?'<button data-rn="'+i+'">Reabrir nota</button>':'')+'</div></div>'}).join("")
-  :'<div class="tj vacio">'+(CIE.length?"No hay notas en esta vista.":"Sin pedidos de socios en este mes.")+'</div>';
+  :'<div class="tj vacio">'+(CIE.length?"No hay notas en esta vista.":"Sin pedidos de socios en esta semana.")+'</div>';
  if($("a-per").innerHTML)pPer();pPagos()};
 var verNotaBase=verNota;
 verNota=function(){var x=CIE[ci];if(!COB_REAL||!x||!x.real)return verNotaBase();notaVer(x,"Así la recibe el socio")};
@@ -1738,9 +1745,9 @@ function notaVer(x,bar){var c=CFG_PAGO;document.querySelector(".nota-bar span").
   ||'<div class="rw"><div class="m">Pide los datos de pago en la panadería.</div></div>';
  if(x.nota&&x.limite)pago+='<div class="rw"><div class="m">Paga a más tardar</div><div class="v">'+ddmm(x.limite)+'</div></div>';
  var fac=[c.fact_correo,c.fact_tel].filter(Boolean).map(esc2).join(" · ");
- $("nota-c").innerHTML='<div class="cab"><span class="b k1"></span><div class="cab-fila"><div><img class="lg" alt="EGO" src="'+document.querySelector(".lg-logo").src+'"><small>Programa de Socios · nota de '+mesNom(x.f)+'</small><h2>'+esc2(x.n)+'</h2></div><span class="estado '+(x.pag?"ok":"")+'" style="background:var(--crema)">'+(x.nota?(x.pag?"Pagada":window.vencida&&vencida(x.limite)?"Vencida":"Por cobrar"):"Provisional")+'</span></div></div>'
-  +'<div class="gasto"><div class="v">'+m(x.t)+'</div><div class="l">Total a pagar · escalón '+x.d+'%'+(x.folio?' · folio '+esc2(x.folio):' · el mes todavía no se cierra')+'</div></div>'
-  +'<div class="tit">Lo que compraste</div><div class="tj">'+(x.L.length?x.L.map(function(l){var f=fotoDe(l.nombre);return '<div class="rw">'+(f?'<img class="th" alt="" src="'+f+'">':'')+'<div style="flex:1"><div class="n">'+esc2(l.nombre)+'</div><div class="m">'+l.pz+(l.pz===1?" pieza × ":" piezas × ")+m(l.ps)+'</div></div><div class="v">'+m(l.im)+'</div></div>'}).join(""):'<div class="rw"><div class="m">Sin pedidos en este mes.</div></div>')+'</div>'
+ $("nota-c").innerHTML='<div class="cab"><span class="b k1"></span><div class="cab-fila"><div><img class="lg" alt="EGO" src="'+document.querySelector(".lg-logo").src+'"><small>Programa de Socios · nota de la '+semNom(x.f)+'</small><h2>'+esc2(x.n)+'</h2></div><span class="estado '+(x.pag?"ok":"")+'" style="background:var(--crema)">'+(x.nota?(x.pag?"Pagada":window.vencida&&vencida(x.limite)?"Vencida":"Por cobrar"):"Provisional")+'</span></div></div>'
+  +'<div class="gasto"><div class="v">'+m(x.t)+'</div><div class="l">Total a pagar · escalón '+x.d+'%'+(x.folio?' · folio '+esc2(x.folio):' · la semana todavía no se cierra')+'</div></div>'
+  +'<div class="tit">Lo que compraste</div><div class="tj">'+(x.L.length?x.L.map(function(l){var f=fotoDe(l.nombre);return '<div class="rw">'+(f?'<img class="th" alt="" src="'+f+'">':'')+'<div style="flex:1"><div class="n">'+esc2(l.nombre)+'</div><div class="m">'+l.pz+(l.pz===1?" pieza × ":" piezas × ")+m(l.ps)+'</div></div><div class="v">'+m(l.im)+'</div></div>'}).join(""):'<div class="rw"><div class="m">Sin pedidos en esta semana.</div></div>')+'</div>'
   +'<div class="tit">Resumen</div><div class="tj res"><div class="l"><span>Valor a precio público</span><span>'+m(x.pub)+'</span></div><div class="l"><span>Tu descuento ('+x.d+'%)</span><span>('+m(x.pub-x.t)+')</span></div><div class="l g"><span>Total a pagar</span><span>'+m(x.t)+'</span></div>'+(window.saldoHtml?saldoHtml(x):'')+'<small>'+(x.ent?"Incluye entrega gratis en tu puerta cada mañana.":"Retiras en la panadería.")+'</small></div>'
   +(window.pagosNotaHtml?pagosNotaHtml(x):'')+(x.pag?'':'<div class="tit">Datos para tu pago</div><div class="tj">'+pago+'</div>')
   +'<p class="pie">Emite RESTAURANTE EGO, S.A. DE C.V. · Panadería EGO'+(fac?' · Facturación: '+fac:'')+'</p>';
@@ -1750,24 +1757,24 @@ pintarHist=function(){return notasSocioHtml()+pintarHistBase()};
 function notasSocioHtml(){if(!sb||nivelYo()!=="socio")return "";
  if(NOTAS_ERR)return '<div class="tj hist" role="alert"><div class="de">No se pudieron cargar tus notas. Revisa tu internet.</div></div>';
  if(!NOTAS_SOC.length)return "";
- return '<div class="sh" style="margin:6px 4px 12px">Tus notas</div>'+NOTAS_SOC.map(function(x,i){return '<div class="tj hist"><div class="ped-top"><div class="fe">Nota de '+mesNom(x.f)+'</div><span class="estado '+(x.pag?"ok":window.vencida&&vencida(x.limite)?"atr":"nuevo")+'">'+(x.pag?"Pagada":window.vencida&&vencida(x.limite)?"Vencida":"Por cobrar")+'</span></div><div class="de">'+esc2(x.folio)+' · '+x.pz+' piezas · '+m(x.t)+'</div>'+(x.pag?'':(x.pagado>0&&window.mm?'<div class="de">Abonado '+mm(x.pagado)+' · saldo '+mm(x.t-x.pagado)+'</div>':'')+'<div class="de">Paga a más tardar el '+ddmm(x.limite)+'</div>')+'<div style="display:flex;gap:8px;margin-top:12px"><button class="mini" data-vns="'+i+'">Ver nota</button></div></div>'}).join("")
+ return '<div class="sh" style="margin:6px 4px 12px">Tus notas</div>'+NOTAS_SOC.map(function(x,i){return '<div class="tj hist"><div class="ped-top"><div class="fe">Nota de la '+semNom(x.f)+'</div><span class="estado '+(x.pag?"ok":window.vencida&&vencida(x.limite)?"atr":"nuevo")+'">'+(x.pag?"Pagada":window.vencida&&vencida(x.limite)?"Vencida":"Por cobrar")+'</span></div><div class="de">'+esc2(x.folio)+' · '+x.pz+' piezas · '+m(x.t)+'</div>'+(x.pag?'':(x.pagado>0&&window.mm?'<div class="de">Abonado '+mm(x.pagado)+' · saldo '+mm(x.t-x.pagado)+'</div>':'')+'<div class="de">Paga a más tardar el '+ddmm(x.limite)+'</div>')+'<div style="display:flex;gap:8px;margin-top:12px"><button class="mini" data-vns="'+i+'">Ver nota</button></div></div>'}).join("")
   +'<div class="sh" style="margin:22px 4px 12px">Tus pedidos</div>'}
-function cerrarMes(f){var k=String(f).slice(0,7),M=CIES[k];if(!COB_REAL||!M)return;
- var ls=M.l.filter(function(o){return !o.nota}),tt=0;ls.forEach(function(o){tt+=o.t});if(!ls.length)return;var mn=mesSolo(f);
- confirmar("¿Seguro que deseas cerrar "+mn+"?",'<div class="cam">'+ls.map(function(o){return esc2(o.n)+" · "+m(o.t)}).join("<br>")+'<br><b style="font-weight:500">Total '+m(tt)+'</b><br>Se '+(ls.length===1?"genera 1 nota":"generan "+ls.length+" notas")+' con límite de pago el '+limiteDe(f)+'.</div>',"Sí, cerrar "+mn,"No, regresar",async function(){
+function cerrarMes(f){var k=String(f).slice(0,10),M=CIES[k];if(!COB_REAL||!M)return;
+ var ls=M.l.filter(function(o){return !o.nota}),tt=0;ls.forEach(function(o){tt+=o.t});if(!ls.length)return;var mn="la semana "+semCorta(f);
+ confirmar("¿Seguro que deseas cerrar "+mn+"?",'<div class="cam">'+ls.map(function(o){return esc2(o.n)+" · "+m(o.t)}).join("<br>")+'<br><b style="font-weight:500">Total '+m(tt)+'</b><br>Se '+(ls.length===1?"genera 1 nota":"generan "+ls.length+" notas")+' con límite de pago el '+limiteDe(f)+'.</div>',"Sí, cerrar la semana","No, regresar",async function(){
   var x;try{x=await sb.rpc("soc_cerrar_mes",{p_mes:M.f})}catch(e){x={error:e}}
   if(x&&x.error)aviso("No se pudo cerrar "+mn,'<div class="cam">'+esc2(msgProd(x.error))+'</div>');
-  else aviso(mesTit(f).split(" ")[0]+" quedó cerrado",'<div class="cam">'+((x&&x.data&&x.data.folios)||[]).map(esc2).join("<br>")+'</div>');
+  else aviso("La semana "+semCorta(f)+" quedó cerrada",'<div class="cam">'+((x&&x.data&&x.data.folios)||[]).map(esc2).join("<br>")+'</div>');
   cargarCobranza()})}
 function reabrirNota(i){var o=CIE[i];if(!COB_REAL||!o||!o.nota)return;
- confirmar("¿Seguro que deseas reabrir esta nota?",esc2(o.n)+'<div class="cam">'+esc2(o.folio)+' · '+m(o.t)+'<br>La nota queda anulada y el mes de este socio se vuelve a cerrar con un folio nuevo.</div>',"Sí, reabrir nota","No, regresar",async function(){
+ confirmar("¿Seguro que deseas reabrir esta nota?",esc2(o.n)+'<div class="cam">'+esc2(o.folio)+' · '+m(o.t)+'<br>La nota queda anulada y la semana de este socio se vuelve a cerrar con un folio nuevo.</div>',"Sí, reabrir nota","No, regresar",async function(){
   var x;try{x=await sb.rpc("soc_reabrir_nota",{p_id:o.id})}catch(e){x={error:e}}
   if(x&&x.error)aviso("No se pudo reabrir la nota",'<div class="cam">'+esc2(msgProd(x.error))+'</div>');cargarCobranza()})}
 var atabBase=atab;atab=function(t){atabBase(t);if(COB_REAL&&t==="cierre")cargarCobranza()};
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.cmes)cerrarMes(b.dataset.cmes);
  else if(b.dataset.rn)reabrirNota(+b.dataset.rn);
- else if(b.dataset.vns){var x=NOTAS_SOC[+b.dataset.vns];if(x)notaVer(x,"Tu nota mensual")}
+ else if(b.dataset.vns){var x=NOTAS_SOC[+b.dataset.vns];if(x)notaVer(x,"Tu nota semanal")}
  else if(b.dataset.cobr)cargarCobranza()});
 </script>
 <style>
@@ -1792,7 +1799,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
    Dueño, gerente y aux registran pagos o abonos (hasta el saldo) con la foto del comprobante: la foto se comprime,
    se sube a la carpeta privada soc-comprobantes y soc_registrar_pago la liga a la nota. Solo el dueño quita un pago
    (soc_quitar_pago, con motivo; queda en el historial). El socio ve sus pagos y sus fotos con enlaces firmados que
-   duran una hora. Con 45 días de adeudo desde el cierre del mes la cuenta se bloquea: la base no deja hacer ni
+   duran una hora. Si la nota no se paga a más tardar en su fecha, al día siguiente la cuenta se bloquea: la base no deja hacer ni
    cambiar pedidos (soc__revisa_bloqueo) y aquí se avisa y se apaga el botón; cancelar sí se puede. */
 var COB_HOY="",BLOQ=[],PAGOS_R=[],CUENTA=null,FOTO_URL={},FOTO_T=0,FORMAS=["Transferencia","Efectivo","Depósito","Tarjeta"],
  PIXEL="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
@@ -1839,7 +1846,7 @@ var abrirPagoB=abrirPago;
 abrirPago=function(){abrirPagoB();var x=CIE[ci],real=!!(window.COB_REAL&&x&&x.real&&x.nota);
  $("pg-mo-w").style.display=real?"":"none";$("pg-ok").disabled=false;$("pg-ok").textContent="Registrar pago";
  if(!real)return;var sal=saldoDe(x);
- $("pg-x").textContent=x.n+" · "+x.folio+" · nota de "+mesNom(x.f);$("pg-mo").value=montoTxt(sal);
+ $("pg-x").textContent=x.n+" · "+x.folio+" · nota de la "+semNom(x.f);$("pg-mo").value=montoTxt(sal);
  $("pg-mo-p").textContent=(x.pagado>0?"Abonado "+mm(x.pagado)+" · saldo ":"Saldo de la nota: ")+mm(sal)+". Si es un abono, escribe solo lo que pagó."};
 function pagoReal(){var x=CIE[ci];if(!x||!x.nota)return;var er=$("pg-err"),sal=saldoDe(x),mo=leeMonto($("pg-mo").value);
  if(!(mo>0)){er.textContent="Escribe el monto del pago, por ejemplo 1,500.";return}
@@ -1882,7 +1889,7 @@ pPagos=function(){if(!window.COB_REAL)return pPagosB();var L=PAGOS_R;
  var ls=L.filter(function(p){return pafil==="Quitados"?!!p.quitado:!p.quitado&&(pafil==="Todos"||p.forma===pafil)});
  $("pa-l").innerHTML=ls.length?ls.map(pagoCard).join(""):'<div class="tj vacio">'+(L.length?"No hay pagos en esta vista.":"Todavía no hay pagos registrados.")+'</div>'};
 function pagoCard(p){var q=!!p.quitado,no=p.soc_notas||{},s=(p.soc_socios&&p.soc_socios.nombre)||"";
- return '<div class="tj pgc'+(q?" qt":"")+'"><div class="ped-top"><div><div class="n" style="font-size:19px">'+esc2(s)+'</div><div class="meta">'+(no.mes?'Nota de '+mesNom(no.mes):'')+(no.folio?' · '+esc2(no.folio):'')+'</div></div><span class="estado'+(q?"":" ok")+'">'+(q?"Quitado":esc2(p.forma))+'</span></div>'
+ return '<div class="tj pgc'+(q?" qt":"")+'"><div class="ped-top"><div><div class="n" style="font-size:19px">'+esc2(s)+'</div><div class="meta">'+(no.mes?'Nota de la '+semNom(no.mes):'')+(no.folio?' · '+esc2(no.folio):'')+'</div></div><span class="estado'+(q?"":" ok")+'">'+(q?"Quitado":esc2(p.forma))+'</span></div>'
   +'<div class="mo">'+mm(p.monto)+'</div>'
   +'<div class="fl">'+fotoImg(p)+'<div>Registrado el '+fCun(p.registrado)+(p.registrado_nombre?'<br>por '+esc2(p.registrado_nombre):'')+(q?'<br>'+esc2(p.forma):'')+(p.referencia?'<br>Referencia '+esc2(p.referencia):'')+(p.recibio?'<br>Recibió '+esc2(p.recibio):'')+'</div></div>'
   +(q?'<div class="qx">Quitado el '+fCun(p.quitado)+(p.quitado_nombre?' por '+esc2(p.quitado_nombre):'')+(p.motivo?'. Motivo: '+esc2(p.motivo):'')+'</div>':'')
@@ -1912,13 +1919,13 @@ cierreUrg=function(IT){cierreUrgB(IT);var bl=BLOQ||[];
  if(vc.length)IT.push({n:1,t:vc.length+(vc.length===1?" nota vencida":" notas vencidas"),
   d:vc.map(function(o){return o.n+" · "+o.folio+" · saldo "+mm(saldoDe(o))+(o.bloquea?" · se bloquea el "+ddmm(o.bloquea):"")}).join("; ")+".",b:"Cobrar",g:"cierre"})};
 
-/* Socio: aviso de nota vencida o cuenta bloqueada; con bloqueo no envía ni cambia pedidos, sí cancela. */
+/* Socio: aviso de nota por vencer (desde 3 días antes) o cuenta bloqueada; con bloqueo no envía ni cambia pedidos, sí cancela. */
 function bloqueo(){return nivelYo()==="socio"&&CUENTA&&CUENTA.bloqueo||null}
 function bloqueoTxt(b){return "Desde el "+ddmm(b.desde)+" por la nota "+b.folio+", que tiene "+mm(b.saldo)+" por pagar. En cuanto registremos tu pago podrás volver a pedir."}
 function cuentaAvisoHtml(){var c=CUENTA;if(!c||nivelYo()!=="socio")return "";var b=c.bloqueo;
  if(b)return '<div class="tj cta-b" role="alert"><b>Tu cuenta está bloqueada</b>'+esc2(bloqueoTxt(b))+' Puedes cancelar los pedidos que ya enviaste.</div>';
- var v=(c.notas||[]).filter(function(n){return String(c.hoy||hoyIso())>String(n.limite).slice(0,10)})[0];
- if(v)return '<div class="tj cta-v" role="status"><b>Tu nota de '+mesNom(v.mes)+' venció el '+ddmm(v.limite)+'</b>Tiene '+mm(v.saldo)+' por pagar. Si no se paga, tu cuenta se bloquea el '+ddmm(v.bloquea)+' y ya no podrás hacer pedidos.</div>';
+ var h=String(c.hoy||hoyIso()),v=(c.notas||[]).filter(function(n){return h>=iso(diaMas(deISO(String(n.limite).slice(0,10)),-3))})[0];
+ if(v)return '<div class="tj cta-v" role="status"><b>Tu nota de la '+semNom(v.mes)+(h>String(v.limite).slice(0,10)?' venció el ':' se paga a más tardar el ')+ddmm(v.limite)+'</b>Tiene '+mm(v.saldo)+' por pagar. Si no se paga, tu cuenta se bloquea el '+ddmm(v.bloquea)+' y ya no podrás hacer pedidos.</div>';
  return ""}
 function cuentaUI(){var c=$("cta-av");if(c)c.innerHTML=cuentaAvisoHtml();if($("v-ped").classList.contains("on"))pintarPed()}
 var saleHtmlB=saleHtml;saleHtml=function(){var b=bloqueo();if(b)return '<div class="tj sale bloq"><div class="d"><b style="font-weight:500">Tu cuenta está bloqueada</b><br>'+esc2(bloqueoTxt(b))+'</div></div>';return saleHtmlB()};
@@ -1939,7 +1946,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
 </style>
 <script>
 /* ===== Día 7 (27/11/2026): administración con datos reales =====
-   Socios desde soc_admin(): cuenta, activo o pausado, escalón y compra del mes, saldo o bloqueo. Dueño y gerente dan de
+   Socios desde soc_admin(): cuenta, activo o pausado, escalón y compra de la semana, saldo o bloqueo. Dueño y gerente dan de
    alta con soc_alta_socio (deja la invitación; la cuenta se crea en el panel de Supabase y se liga sola), editan y pausan
    con soc_guardar_socio (pausar le quita el acceso). Catálogo con todos los productos, también los apagados: nombre,
    precio, tipo, lugar, foto (se comprime y se sube a soc-fotos con una ruta nueva) y apagar, con soc_guardar_producto.
@@ -1981,12 +1988,12 @@ var pSociosB7=pSocios;
 pSocios=function(){if(!ADMIN_REAL)return pSociosB7();var l=$("so-l"),t=$("so-t");
  if(ADM_ERR==="cargando"&&!ADM){t.textContent="Socios";l.innerHTML='<div class="tj vacio" role="status">Cargando socios…</div>';return}
  if(ADM_ERR&&ADM_ERR!=="cargando"){t.textContent="Socios";l.innerHTML=errAdm("la lista de socios");return}
- var na=SOCIOS.filter(function(o){return o.act}).length,mt=mesSolo(ADM.mes);
+ var na=SOCIOS.filter(function(o){return o.act}).length,mt="esta semana";
  t.textContent=SOCIOS.length+(SOCIOS.length===1?" socio":" socios")+(SOCIOS.length!==na?" · "+na+(na===1?" activo":" activos"):"");
  l.innerHTML=SOCIOS.length?SOCIOS.map(function(o,i){var x=o.mes||{},sg=x.siguiente,b=o.bloqueo;
    var cta=o.u?"Usuario: "+esc2(o.u):o.inv?'<span class="fx">Cuenta por crear: '+esc2(o.inv)+'@socios.ego</span>':'<span class="fx">Sin cuenta para entrar</span>';
    var chip=!o.act?'<span class="estado">Pausado</span>':b?'<span class="estado atr">Bloqueado</span>':'<span class="estado ok">'+x.descuento+'%'+(x.entrega?' · entrega':'')+'</span>';
-   var compra=+x.pagado>0?"Compra de "+mt+": "+m(x.pagado)+" · "+x.pedidos+(x.pedidos==1?" pedido":" pedidos")+(sg?" · le faltan "+m(sg.faltan)+" para "+sg.descuento+"%":""):"Sin compras en "+mt;
+   var compra=+x.pagado>0?"Compra de "+mt+": "+m(x.pagado)+" · "+x.pedidos+(x.pedidos==1?" pedido":" pedidos")+(sg?" · le faltan "+m(sg.faltan)+" para "+sg.descuento+"%":""):"Sin compras "+mt;
    var deuda=b?'<br><span class="fx">Bloqueado desde el '+ddmm(b.desde)+': '+esc2(b.folio)+' con '+mm(b.saldo)+' por pagar</span>':o.saldo>0?'<br>Por cobrar: '+mm(o.saldo):'';
    var dat=[o.contacto?esc2(o.contacto):"",o.w?"WhatsApp "+esc2(o.w):"",o.mail?esc2(o.mail):'<span class="fx">falta correo</span>'].filter(Boolean).join(" · ");
    return '<div class="tj"><div class="ped-top"><div class="idn"><span class="av2">'+esc2(o.n.charAt(0))+'</span><div><div class="n" style="font-size:20px">'+esc2(o.n)+'</div><div class="meta">'+cta+'</div></div></div>'+chip+'</div>'
@@ -2026,20 +2033,20 @@ async function guardarSocio(o,d){trabajando(o?"Guardando los cambios":"Agregando
  if(o)$("conf").classList.remove("on");
  else{var x=r.data||{};socioAgregado(x,d)}
  cargarAdmin()}
-/* Pedidos del socio en el mes, a precio de socio con su escalón provisional. */
+/* Pedidos del socio en la semana, a precio de socio con su escalón provisional. */
 var vPedSocioB7=vPedSocio;
 vPedSocio=function(i){if(!ADMIN_REAL)return vPedSocioB7(i);var o=SOCIOS[i];if(!o)return;
- var h=ahoraCun().f,a=new Date(h.getFullYear(),h.getMonth(),1),b=new Date(h.getFullYear(),h.getMonth()+1,0),ai=iso(a),bi=iso(b),d=+(o.mes&&o.mes.descuento)||0;
- form({t:"Pedidos de "+o.n,x:mesTit(ai)+" · a precio de socio ("+d+"%, provisional)",html:'<div class="vacio" role="status">Cargando los pedidos…</div>'});var cfg=fmCfg;
+ var h=ahoraCun().f,a=diaMas(h,-((h.getDay()+6)%7)),b=diaMas(a,6),ai=iso(a),bi=iso(b),d=+(o.mes&&o.mes.descuento)||0;
+ form({t:"Pedidos de "+o.n,x:semTit(ai)+" · a precio de socio ("+d+"%, provisional)",html:'<div class="vacio" role="status">Cargando los pedidos…</div>'});var cfg=fmCfg;
  var malo=function(){if(fmCfg===cfg)$("fm-c").innerHTML='<div class="vacio" role="alert">No se pudieron cargar los pedidos. Revisa tu internet e intenta de nuevo.</div>'};
  sb.from("soc_pedidos").select("id,folio,fecha_base,estado,soc_pedido_lineas(cantidad,precio_publico,salida)").eq("socio_id",o.id).neq("estado","cancelado")
   .gte("fecha_base",iso(diaMas(a,-1))).lte("fecha_base",bi).order("fecha_base",{ascending:false}).then(function(r){if(fmCfg!==cfg)return;if(r.error){malo();return}
   var g=0,EST={nuevo:"Recibido",para_hornear:"En producción",listo:"Listo"};
   var L=(r.data||[]).map(function(p){var pz=0,t=0,sa="";(p.soc_pedido_lineas||[]).forEach(function(l){if(l.salida<ai||l.salida>bi||!(l.cantidad>0))return;
     pz+=l.cantidad;t+=l.cantidad*Math.round(+l.precio_publico*(1000-Math.round(d*10))/1000);if(!sa||l.salida<sa)sa=l.salida});g+=t;return{p:p,pz:pz,t:t,sa:sa}}).filter(function(x){return x.pz>0});
-  $("fm-c").innerHTML='<div class="gasto" style="text-align:left"><div class="v">'+m(g)+'</div><div class="l">'+L.length+(L.length===1?" pedido":" pedidos")+' con salida en '+mesSolo(ai)+'</div></div>'
+  $("fm-c").innerHTML='<div class="gasto" style="text-align:left"><div class="v">'+m(g)+'</div><div class="l">'+L.length+(L.length===1?" pedido":" pedidos")+' con salida esta semana</div></div>'
    +(L.length?'<div class="tj" style="text-align:left;box-shadow:none;background:var(--campo)">'+L.map(function(x){return '<div class="fila"><div><div class="n">'+esc2(x.p.folio)+' · sale '+diaCorto(deISO(x.sa))+'</div><div class="m">'+x.pz+(x.pz===1?" pieza":" piezas")+' · '+(EST[x.p.estado]||esc2(x.p.estado))+'</div></div><div class="n" style="font-variant-numeric:tabular-nums">'+m(x.t)+'</div></div>'}).join("")+'</div>'
-    :'<div class="vacio">Todavía no tiene pedidos este mes.</div>')},malo)};
+    :'<div class="vacio">Todavía no tiene pedidos esta semana.</div>')},malo)};
 
 /* Catálogo: todos los productos, también los apagados; el lugar es dentro de su tipo (salados primero). */
 function lugarDe(p,t){var L=PRODS.filter(function(x){return x.tipo===t}),k=p?L.indexOf(p):-1;return k>=0?k+1:L.length+1}
@@ -2102,7 +2109,7 @@ fEsc=function(i){if(!ADMIN_REAL)return fEscB7(i);
  var e=ESC[i];if(!e)return;fact=!!e[2];
  form({t:"Editar escalón",x:"Escalón "+(i+1)+" de "+ESC.length,okT:"Guardar escalón",cq:"¿Seguro que deseas cambiar este escalón?",okC:"Sí, cambiar escalón",noC:"No, regresar",
   campos:[{id:"f-de",l:"Compra desde ($)",v:e[0],im:"numeric",p:i===0?"El primer escalón siempre empieza en $1.":"Debe quedar entre el escalón anterior y el siguiente."},{id:"f-dc",l:"Descuento (%)",v:e[1],im:"decimal"}],
-  post:'<div class="lab">Entrega</div><div class="sw"><button class="chip'+(e[2]?" on":"")+'" data-ac="1">Entrega gratis</button><button class="chip'+(e[2]?"":" on")+'" data-ac="0">Retira</button></div><div class="pista" style="margin-top:-6px">Aplica al mes en curso y a los siguientes; las notas ya cerradas no cambian.</div>',
+  post:'<div class="lab">Entrega</div><div class="sw"><button class="chip'+(e[2]?" on":"")+'" data-ac="1">Entrega gratis</button><button class="chip'+(e[2]?"":" on")+'" data-ac="0">Retira</button></div><div class="pista" style="margin-top:-6px">Aplica a la semana en curso y a las siguientes; las notas ya cerradas no cambian.</div>',
   ok:function(){var dt=$("f-de").value.replace(/[\s$,]/g,""),ct=$("f-dc").value.replace(/[\s%]/g,"").replace(",","."),d=i===0?1:+dt,c=+ct;
    if(i>0&&!/^\d+$/.test(dt))return "Escribe desde qué monto aplica, en pesos enteros.";
    if(i>0&&d<=ESC[i-1][0])return "Debe ser mayor que el escalón anterior ("+m(ESC[i-1][0])+").";
@@ -2112,7 +2119,7 @@ fEsc=function(i){if(!ADMIN_REAL)return fEscB7(i);
    if(ESC[i+1]&&c>=ESC[i+1][1])return "El descuento debe ser menor que el del escalón siguiente ("+ESC[i+1][1]+"%).";
    if(d===e[0]&&c===e[1]&&fact===!!e[2])return "No cambiaste nada.";
    fmCfg.cx=function(){return '<div class="cam">Escalón '+(i+1)+(d!==e[0]?'<br>Desde: '+m(e[0])+' → '+m(d):'')+(c!==e[1]?'<br>Descuento: '+e[1]+'% → '+c+'%':'')
-    +(fact!==!!e[2]?'<br>Entrega: '+(e[2]?"gratis":"retira")+' → '+(fact?"gratis":"retira"):'')+'<br>Cambia el descuento del mes en curso para todos los socios.</div>'};
+    +(fact!==!!e[2]?'<br>Entrega: '+(e[2]?"gratis":"retira")+' → '+(fact?"gratis":"retira"):'')+'<br>Cambia el descuento de la semana en curso para todos los socios.</div>'};
    return function(){guardarEsc(e[0],d,c,fact)}}})};
 async function guardarEsc(d0,d,c,en){trabajando("Guardando el escalón");var r;
  try{r=await sb.rpc("soc_guardar_escalon",{p_desde_antes:d0,p_desde:d,p_descuento:c,p_entrega:en})}catch(x){r={error:x}}
@@ -2120,7 +2127,7 @@ async function guardarEsc(d0,d,c,en){trabajando("Guardando el escalón");var r;
 
 /* Ventas a precio de socio, por fecha de salida. */
 function chipVenta(id){var s=SOCIOS.filter(function(x){return x.id===id})[0];if(!s||!s.real)return "";if(!s.act)return '<span class="estado">Pausado</span>';
- if(s.bloqueo)return '<span class="estado atr">Bloqueado</span>';var x=s.mes||{};return '<span class="estado'+(x.entrega?" ok":"")+'">Este mes: '+x.descuento+'%'+(x.entrega?' · entrega':'')+'</span>'}
+ if(s.bloqueo)return '<span class="estado atr">Bloqueado</span>';var x=s.mes||{};return '<span class="estado'+(x.entrega?" ok":"")+'">Esta semana: '+x.descuento+'%'+(x.entrega?' · entrega':'')+'</span>'}
 async function cargarVentas(r,k){var v=++venVuelta;VEN_K=k;VEN_ERR="cargando";
  try{var x=await sb.rpc("soc_ventas",{p_desde:iso(r[0]),p_hasta:iso(r[1])});if(v!==venVuelta)return;if(x.error)throw x.error;VEN=x.data;VEN_ERR=""}
  catch(e){if(v!==venVuelta)return;VEN_ERR=msgCarga(e)}
@@ -2171,13 +2178,13 @@ lineas=function(){if(!ADMIN_REAL)return lineasB7();var el=$("g-lin");if(!el||!VE
  $("g-tab").innerHTML='<table><tr><th>Semana del</th><th>Socios</th><th>Total</th></tr>'+S.map(function(w,i){var k=Object.keys(w.socios||{}).filter(function(x){return +w.socios[x]>0}).length;
    return '<tr><td>'+A[i].getDate()+" "+MES[A[i].getMonth()].slice(0,3)+(w.en_curso?" *":"")+'</td><td>'+k+'</td><td>'+m(T[i])+'</td></tr>'}).join("")+'</table><p class="sub" style="margin:6px 0 0">* Semana en curso. A precio de socio, por fecha de salida.</p>'};
 
-/* Urgencias reales: oportunidad (a menos de $4,000 del siguiente escalón), socios activos sin correo y espacio de fotos. */
+/* Urgencias reales: oportunidad (a menos de $1,000 del siguiente escalón), socios activos sin correo y espacio de fotos. */
 function urgAdm(IT){if(!ADM)return;var act=SOCIOS.filter(function(o){return o.act});
- var op=act.filter(function(o){var x=o.mes||{},sg=x.siguiente;return !o.bloqueo&&sg&&+x.pagado>0&&sg.faltan>0&&sg.faltan<4000}).sort(function(a,b){return a.mes.siguiente.faltan-b.mes.siguiente.faltan});
+ var op=act.filter(function(o){var x=o.mes||{},sg=x.siguiente;return !o.bloqueo&&sg&&+x.pagado>0&&sg.faltan>0&&sg.faltan<1000}).sort(function(a,b){return a.mes.siguiente.faltan-b.mes.siguiente.faltan});
  if(op.length===1){var o=op[0],sg=o.mes.siguiente;IT.push({n:3,t:o.n+" está a "+m(sg.faltan)+" de subir de escalón",d:"Avísale: con un pedido más grande pasa a "+sg.descuento+"%"+(sg.entrega&&!o.mes.entrega?" y recibe entrega gratis.":"."),b:"Ver socio",g:"socios"})}
- else if(op.length)IT.push({n:3,t:op.length+" socios están a menos de $4,000 de subir de escalón",d:op.map(function(o){return o.n+": le faltan "+m(o.mes.siguiente.faltan)+" para "+o.mes.siguiente.descuento+"%"}).join("; ")+".",b:"Ver socios",g:"socios"});
+ else if(op.length)IT.push({n:3,t:op.length+" socios están a menos de $1,000 de subir de escalón",d:op.map(function(o){return o.n+": le faltan "+m(o.mes.siguiente.faltan)+" para "+o.mes.siguiente.descuento+"%"}).join("; ")+".",b:"Ver socios",g:"socios"});
  var sc=act.filter(function(o){return !o.mail});
- if(sc.length)IT.push({n:2,t:sc.length+(sc.length===1?" socio sin correo":" socios sin correo"),d:sc.map(function(o){return o.n}).join(", ")+": agrega su correo para poder enviarle su nota mensual.",b:"Completar",g:"socios"});
+ if(sc.length)IT.push({n:2,t:sc.length+(sc.length===1?" socio sin correo":" socios sin correo"),d:sc.map(function(o){return o.n}).join(", ")+": agrega su correo para poder enviarle su nota semanal.",b:"Completar",g:"socios"});
  var us=(+ADM.fotos||0)+(+ADM.comprobantes||0);
  if(rol==="dueno"&&us/FOTOS_LIM>.55)IT.push({n:2,t:"Las fotos ya ocupan "+Math.round(us/FOTOS_LIM*100)+"% del espacio",d:"Descarga el respaldo y limpia el historial antes de que la app se ponga lenta.",b:"Mantenimiento",g:"mant"})}
 
@@ -2490,8 +2497,8 @@ function libroRespaldo(D,quien){
    D.lineas.map(function(l){return[l.folio,l.socio,l.producto,TIP[l.tipo]||l.tipo,l.salida,l.cantidad,l.cantidad_pedida,l.motivo_ajuste,l.precio_publico,(+l.cantidad)*(+l.precio_publico)]}),true],
   ["Salidas",[c("Folio","t",10),c("Socio","t",26),c("Tipo","t",12),c("Salida","d",12),c("Estado","t",14),c("Aceptó","t",24),c("Aceptado","dt",17),c("Marcó listo","t",24),c("Listo","dt",17)],
    D.salidas.map(function(x){return[x.folio,x.socio,TIP[x.tipo]||x.tipo,x.salida,EST[x.estado]||x.estado,x.aceptado_nombre,x.aceptado,x.listo_nombre,x.listo]}),true],
-  ["Notas",[c("Folio","t",17),c("Socio","t",26),c("Mes","t",18),c("Piezas","n",9),c("Valor público","m",15),c("Descuento","p",11),c("Total","m",15),c("Pagado","m",15),c("Saldo","m",15),c("Entrega","t",9),c("Paga a más tardar","d",17),c("Estado","t",12),c("Pagada el","dt",17),c("Cerrada","dt",17),c("Cerró","t",24),c("Anulada","dt",17),c("Anuló","t",24)],
-   D.notas.map(function(n){return[n.folio,n.socio,mesTit(n.mes),n.piezas,n.total_publico,n.descuento,n.total,n.pagado,Math.round(((+n.total)-(+n.pagado))*100)/100,n.entrega?"Sí":"No",n.limite,NOT[n.estado]||n.estado,n.pagada,n.cerrada,n.cerrada_nombre,n.anulada,n.anulada_nombre]}),true],
+  ["Notas",[c("Folio","t",17),c("Socio","t",26),c("Semana","t",26),c("Piezas","n",9),c("Valor público","m",15),c("Descuento","p",11),c("Total","m",15),c("Pagado","m",15),c("Saldo","m",15),c("Entrega","t",9),c("Paga a más tardar","d",17),c("Estado","t",12),c("Pagada el","dt",17),c("Cerrada","dt",17),c("Cerró","t",24),c("Anulada","dt",17),c("Anuló","t",24)],
+   D.notas.map(function(n){return[n.folio,n.socio,semFechas(n.mes),n.piezas,n.total_publico,n.descuento,n.total,n.pagado,Math.round(((+n.total)-(+n.pagado))*100)/100,n.entrega?"Sí":"No",n.limite,NOT[n.estado]||n.estado,n.pagada,n.cerrada,n.cerrada_nombre,n.anulada,n.anulada_nombre]}),true],
   ["Líneas de nota",[c("Nota","t",17),c("Socio","t",26),c("Producto","t",28),c("Tipo","t",12),c("Piezas","n",9),c("Precio público","m",15),c("Precio socio","m",15),c("Importe","m",15)],
    D.nota_lineas.map(function(l){return[l.folio,l.socio,l.producto,TIP[l.tipo]||l.tipo,l.piezas,l.precio_publico,l.precio_socio,l.importe]}),true],
   ["Pagos",[c("Nota","t",17),c("Socio","t",26),c("Monto","m",15),c("Forma","t",14),c("Referencia","t",18),c("Recibió","t",20),c("Registrado","dt",17),c("Registró","t",24),c("Comprobante","t",40),c("Quitado","dt",17),c("Quitó","t",24),c("Motivo","t",30),c("Foto borrada","dt",17)],
@@ -2649,6 +2656,35 @@ function socioAgregado(x,d){var n=x.nombre||d.n,u=x.usuario||d.u;
 function personaAgregada(x,d){var n=x.nombre||d.n,u=x.usuario||d.u;
  confirmar("Persona agregada",'<div class="cam"><b style="font-weight:500">'+esc2(n)+'</b> ya está en la lista. Para que pueda entrar, crea su cuenta con la contraseña que le vas a dar. Usuario: <b style="font-weight:500">'+esc2(u)+'</b>.</div>',
   "Crear su cuenta","Después",function(){fPass(n,u,true,cargarEquipo)})}
+</script>
+<script>
+/* ===== Día 11 (29/11/2026): escalones y notas por semana, días para pagar =====
+   La meta, el escalón y la nota son por semana de lunes a domingo, según la fecha de salida de cada línea.
+   La semana se cierra desde el domingo a las 7:30. La nota se paga a más tardar los «días para pagar» después de
+   cerrarse (15 al empezar) y, si no se paga, la cuenta se bloquea al día siguiente. El dueño cambia esos días en
+   Ajustes → Mantenimiento con soc_guardar_bloqueo; aplican a las notas que se cierren después del cambio. */
+var DIAS_OP=[7,10,15,20,30];
+function diasTxt(n){return n+(n===1?" día":" días")}
+var pMantB11=pMant;
+pMant=function(){pMantB11();var D=$("mt-dias"),X=$("mt-dx"),B=$("mt-dg");if(!D)return;
+ if(!mantReal()||!MANT){D.innerHTML="";X.textContent="";B.disabled=true;return}
+ var n=+MANT.bloqueo_dias||15;window.BLOQ_DIAS=n;B.disabled=false;
+ D.innerHTML=DIAS_OP.map(function(d){return '<button class="chip'+(d===n?" on":"")+'" data-md="'+d+'">'+diasTxt(d)+'</button>'}).join("");
+ X.textContent="Ahora: "+diasTxt(n)+". Una nota que se cierra hoy se paga a más tardar el "+ddmm(iso(diaMas(ahoraCun().f,n)))+"; si no se paga, la cuenta se bloquea al día siguiente."};
+function cambiarDias(n){if(!mantReal()||!MANT)return;var a=+MANT.bloqueo_dias||15;if(n===a)return;
+ confirmar("¿Seguro que deseas cambiar los días para pagar?",'<div class="cam">De '+diasTxt(a)+' a '+diasTxt(n)+'<br>Aplica a las notas que se cierren desde ahora; las que ya están cerradas conservan su fecha.</div>',
+  "Sí, cambiar días","No, regresar",function(){guardarDias(n)})}
+async function guardarDias(n){trabajando("Guardando los días para pagar");var r;
+ try{r=await sb.rpc("soc_guardar_bloqueo",{p_dias:n});if(r.error)throw r.error;var d=+(r.data&&r.data.bloqueo_dias)||n;
+  if(MANT)MANT.bloqueo_dias=d;window.BLOQ_DIAS=d;pMant();
+  aviso("Días para pagar guardados",'<div class="cam">Cada nota que se cierre desde ahora se paga a más tardar '+diasTxt(d)+' después de cerrarse. Las notas que ya están cerradas conservan su fecha.</div>')}
+ catch(e){aviso("No se guardaron los días",'<div class="cam">'+esc2(msgCarga(e))+'</div>')}}
+function diasEscritos(){var i=$("mt-dn"),t=String(i.value).trim();if(!t)return;
+ if(!/^\d+$/.test(t)||+t<1||+t>90){aviso("Revisa los días",'<div class="cam">Escribe un número entero de días, de 1 a 90.</div>');return}
+ i.value="";if(+t===(+MANT.bloqueo_dias||15)){aviso("No cambiaste nada",'<div class="cam">Ya son '+diasTxt(+t)+'.</div>');return}cambiarDias(+t)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.dataset.md)cambiarDias(+b.dataset.md);else if(b.id==="mt-dg"&&mantReal()&&MANT)diasEscritos()});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="mt-dn"&&mantReal()&&MANT){e.preventDefault();diasEscritos()}});
 </script>
 </body>
 </html>
